@@ -1,4 +1,4 @@
-# Welcome to the _**dpAutoRigSystem**_ wiki!
+# _**dpAutoRigSystem**_ wiki
 
 This is a Python script to automate the Rigging process.
 It was created in order to help you to develop many types of rigs by yourself.
