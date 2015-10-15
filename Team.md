@@ -2,7 +2,7 @@
 * Danilo Pinheiro (nilouco)
 
 ### Collaborators
-* [Aline Lima](https://github.com/AlineLima2)
+* Aline Lima
 * Giovani Meneguel
 * [James do Carmo](https://github.com/james2js)
 * Leandro Wagner
