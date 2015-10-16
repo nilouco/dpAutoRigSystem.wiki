@@ -84,7 +84,7 @@ Here is the Extra tab with the tools that we can apply to our rig. We will expla
 ![Extra Tab](https://cloud.githubusercontent.com/assets/14909366/10523564/0b04e918-7349-11e5-9dae-c1e9c91068aa.png)
 
 
-##### Add Hand Follow
+##### ![](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_addHandFollow.png) Add Hand Follow
 * This is a script to create parentConstraints for ik hand controls of a biped type rig.
 * It will add an `Enum` attribute named _follow_ in each wrist ik control, then we will be able to change the space switch in order to the wrist ik control follows the chest, head, root, master or global control as we want.
 * The default option for this attribute is _ChestA_Ctrl_.
@@ -92,7 +92,7 @@ Here is the Extra tab with the tools that we can apply to our rig. We will expla
 ![Add Hand Follow](https://cloud.githubusercontent.com/assets/14909366/10523637/633897f6-7349-11e5-9482-1f81188cf9b7.png)
 
 
-##### Color Override
+##### ![](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_colorOverride.png) Color Override
 * It is a script that we can select the color of a control using a little window.
 
 ![Color Override](https://cloud.githubusercontent.com/assets/14909366/10523891/cbb2f6cc-734a-11e5-9080-b2afb1add7db.png)
@@ -105,7 +105,7 @@ Here is the Extra tab with the tools that we can apply to our rig. We will expla
 ![Drawing Overrides](https://cloud.githubusercontent.com/assets/14909366/10524087/b1e069d6-734b-11e5-9a3d-440a05e2283d.png)
 
 
-##### Head Deformer
+##### ![](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_headDeformer.png) Head Deformer
 * This is a script that will automatically create for us some deforms and a control as a setup that we usually use in cartoon head rigs.
 * We also use it for props rigs, like plants, rocks, objects in general, because we can easily have good deformations in our animation.
 * It will create for us the following linear deforms:
@@ -119,7 +119,7 @@ Here is the Extra tab with the tools that we can apply to our rig. We will expla
 * Usually, in order to simplify the integration, we add those deforms in some lattice (ffd) points.
 
 
-##### Ik Fk Snap
+##### ![](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_ikFkSnap.png) Ik Fk Snap
 * It is a little window with just 2 buttons and it is use to animation process.
 * With this script, we can change from Ik to Fk or from Fk to Ik snapping.
 * That means we change the system of a limb without change its position.
@@ -127,7 +127,7 @@ Here is the Extra tab with the tools that we can apply to our rig. We will expla
 ![Ik Fk Snap](https://cloud.githubusercontent.com/assets/14909366/10523662/87e79660-7349-11e5-932c-0de886927145.png)
 
 
-##### Match Mesh
+##### ![](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_matchMesh.png) Match Mesh
 * This script will transfer the position values for each vertex between 2 meshes.
 * The first selected mesh will be the source mesh, and the second selected mesh will be the destination mesh.
 * It is useful to update blendShape target meshes already integrated in our rig setup.
@@ -137,11 +137,11 @@ Here is the Extra tab with the tools that we can apply to our rig. We will expla
 ![Match Mesh](https://cloud.githubusercontent.com/assets/14909366/10523664/8af0a6bc-7349-11e5-8d8c-0188798a21e0.png)
 
 
-##### Print Selection
+##### ![](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_printSelection.png) Print Selection
 * This is a very simple script that will just _print_ a selected item list as an output in the Maya ScriptEditor.
 
 
-##### Target Mirror
+##### ![](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_targetMirror.png) Target Mirror
 * This script will open a window to create mesh mirror.
 * It is a very useful tool to create mirror of blendShape targets, for example.
 * We need load the base mesh using the yellow button "**Original Model**".
@@ -154,7 +154,7 @@ Here is the Extra tab with the tools that we can apply to our rig. We will expla
 ![Target Mirror](https://cloud.githubusercontent.com/assets/14909366/10523718/dc90a558-7349-11e5-9aab-e76cb8790757.png)
 
 
-##### Update Rig Info
+##### ![](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_updateRigInfo.png) Update Rig Info
 * This is a simple script to update some information about our current rig setup.
 * In fact, it will set 2 string attributes in the _Master_Ctrl_:
     * geometryList
@@ -166,7 +166,7 @@ Here is the Extra tab with the tools that we can apply to our rig. We will expla
 * _WIP_
 
 
-##### Sticky Lips
+##### ![](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/sq_stickyLips.png) Sticky Lips
 * _WIP_
 
 ![Sticky Lips](https://cloud.githubusercontent.com/assets/14909366/10523882/be7d9a52-734a-11e5-8ca1-f3b0e8115f29.png)
