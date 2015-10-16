@@ -4,6 +4,8 @@ The concept to using this script is very simple and intuitive. We need to create
 ![dpAutoRigSystem](https://cloud.githubusercontent.com/assets/14909366/10523272/856a4ae2-7347-11e5-8248-1ba1169198c5.png)
 
 
+***
+
 ### Rigging Tab
 ##### Create Guides
 * We use the left buttons from UI to create a new guide.
@@ -53,6 +55,8 @@ The concept to using this script is very simple and intuitive. We need to create
 ![Rig button](https://cloud.githubusercontent.com/assets/14909366/10525382/6f764e06-7352-11e5-928d-2b1971d135fe.png)
 
 
+***
+
 ### Skinning Tab
 * As we know, in a rig setup we can use many joints just to the setup and others joints to be skinned. The _Skinning_ tab is very useful to list and select the joints that will be used to deform meshes.
 * In the UI we have 2 lists:
@@ -71,6 +75,8 @@ The concept to using this script is very simple and intuitive. We need to create
 
 * Then, the next step will be paint the skinning weights using Maya native tools.
 
+
+***
 
 ### Extra Tab
 Here is the Extra tab with the tools that we can apply to our rig. We will explain them:
@@ -122,4 +128,45 @@ Here is the Extra tab with the tools that we can apply to our rig. We will expla
 
 
 ##### Match Mesh
-* 
+* This script will transfer the position values for each vertex between 2 meshes.
+* The first selected mesh will be the source mesh, and the second selected mesh will be the destination mesh.
+* It is useful to update blendShape target meshes already integrated in our rig setup.
+* The 2 meshes must have different names.
+* **WIP:** _need to correct unit size (m, cm, etc)._
+
+![Match Mesh](https://cloud.githubusercontent.com/assets/14909366/10523664/8af0a6bc-7349-11e5-8d8c-0188798a21e0.png)
+
+
+##### Print Selection
+* This is a very simple script that will just _print_ a selected item list as an output in the Maya ScriptEditor.
+
+
+##### Target Mirror
+* This script will open a window to create mesh mirror.
+* It is a very useful tool to create mirror of blendShape targets, for example.
+* We need load the base mesh using the yellow button "**Original Model**".
+* With the button "**Add**" we can add the selected meshes in the _Target List_ to be mirrored.
+* The targets and the base mesh must have unlocked transformations.
+* We can chose some options like: automatic renaming, mirror axis, copy positions, etc.
+* The "_Clear Undo (faster)_" option will execute a `flush undo` to clear the computer memory in order to calculate faster, but it will clear the existing _Undo (Ctrl+Z)_.
+* To create the mirror of the loaded meshes using the base mesh, we need just to use the green button "**Do Mirror Targets!**".
+
+![Target Mirror](https://cloud.githubusercontent.com/assets/14909366/10523718/dc90a558-7349-11e5-9aab-e76cb8790757.png)
+
+
+##### Update Rig Info
+* This is a simple script to update some information about our current rig setup.
+* In fact, it will set 2 string attributes in the _Master_Ctrl_:
+    * geometryList
+    * controlList
+* We use this 2 attributes to store the geometries and controls lists in order to use them by other scripts, like for example, the _Select All Controls_, a tool to select easily all controls of our rig when we anime.
+
+
+##### Select All Controls
+* _WIP_
+
+
+##### Sticky Lips
+* _WIP_
+
+![Sticky Lips](https://cloud.githubusercontent.com/assets/14909366/10523882/be7d9a52-734a-11e5-8ca1-f3b0e8115f29.png)
