@@ -170,3 +170,9 @@ Here is the Extra tab with the tools that we can apply to our rig. We will expla
 * _WIP_
 
 ![Sticky Lips](https://cloud.githubusercontent.com/assets/14909366/10523882/be7d9a52-734a-11e5-8ca1-f3b0e8115f29.png)
+
+
+***
+
+Here is a little introduction in the first release version (2.0) post:
+http://nilouco.blogspot.com/2011/10/dpautorigsystem-v-20.html
