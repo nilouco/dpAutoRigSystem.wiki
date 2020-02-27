@@ -32,3 +32,8 @@ except:
 Tips
 * You can select the code, drag and drop from the ScriptEditor to your Shelf as a Python button.
 * Attention: Your Maya version and/or yourUserName must be edited.
+
+Videos: How to Download, Install and Update the dpAutoRigSystem
+* English: https://youtu.be/tATbwDWb_5o
+* Français: https://youtu.be/KdkJndANYEI
+* Português: https://youtu.be/VKw-_o-znEE
