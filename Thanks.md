@@ -1,15 +1,21 @@
 ### Author
-* Danilo Pinheiro (nilouco)
+* [Danilo Pinheiro - nilouco](https://github.com/nilouco)
 
 ### Collaborators
-* Aline Lima
+* [Aline Lima](https://github.com/alinelima3d)
+* Elvis Martins
 * Giovani Meneguel
+* Glauber Belo
+* Guga Pixel
 * [James do Carmo](https://github.com/james2js)
 * Leandro Wagner
-* Luiz Garrido (Zu)
+* Luiz Garrido - Zu
+* Marcelo Meireles
 * Marina Rüegger
+* [Mikael Persson](https://github.com/mickepe)
 * [Paulo Nogueira](https://github.com/paulondc)
 * [Renaud Lessard](https://github.com/renaudll)
 * Richard Kazuo (riggerman)
-* Roger Santos
+* [Roger Santos](https://github.com/phpsaux)
 * [Sébastien Bourgoing](https://github.com/sbourgoing)
+* [Thomas Mansencal](https://github.com/KelSolaar)
