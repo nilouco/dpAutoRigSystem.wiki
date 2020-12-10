@@ -13,9 +13,11 @@
 * Marcelo Meireles
 * Marina Rüegger
 * [Mikael Persson](https://github.com/mickepe)
+* [Pablo Emmanuel](https://github.com/pabloemmanueldeleo)
 * [Paulo Nogueira](https://github.com/paulondc)
 * [Renaud Lessard](https://github.com/renaudll)
 * Richard Kazuo (riggerman)
 * [Roger Santos](https://github.com/phpsaux)
 * [Sébastien Bourgoing](https://github.com/sbourgoing)
+* Thiago Silva (Pedreiro Digital)
 * [Thomas Mansencal](https://github.com/KelSolaar)
