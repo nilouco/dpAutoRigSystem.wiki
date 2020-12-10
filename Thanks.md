@@ -13,7 +13,7 @@
 * Marcelo Meireles
 * Marina Rüegger
 * [Mikael Persson](https://github.com/mickepe)
-* [Pablo Emmanuel](https://github.com/pabloemmanueldeleo)
+* [Pablo Emmanuel De Leo](https://github.com/pabloemmanueldeleo)
 * [Paulo Nogueira](https://github.com/paulondc)
 * [Renaud Lessard](https://github.com/renaudll)
 * Richard Kazuo (riggerman)
