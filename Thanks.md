@@ -4,7 +4,7 @@
 ### Collaborators
 * [Aline Lima](https://github.com/alinelima3d)
 * Elvis Martins
-* Felipe Mello
+* Filipe Mello
 * Giovani Meneguel
 * Glauber Belo
 * Guga Pixel
