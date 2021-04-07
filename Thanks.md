@@ -3,6 +3,8 @@
 
 ### Collaborators
 * [Aline Lima](https://github.com/alinelima3d)
+* [Caio Cipo](https://github.com/caiolubel)
+* [Caio Hidaka](https://github.com/caiohidaka)
 * Elvis Martins
 * Filipe Mello
 * Giovani Meneguel
