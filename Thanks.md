@@ -3,6 +3,7 @@
 
 ### Collaborators
 * [Aline Lima](https://github.com/alinelima3d)
+* [Andre Ruegger](https://github.com/Megabrean)
 * [Caio Cipo](https://github.com/caiolubel)
 * [Caio Hidaka](https://github.com/caiohidaka)
 * Elvis Martins
@@ -21,6 +22,7 @@
 * [Renaud Lessard](https://github.com/renaudll)
 * Richard Kazuo (riggerman)
 * [Roger Santos](https://github.com/phpsaux)
+* [Saul Almeida](https://github.com/saul-almeida)
 * [Sébastien Bourgoing](https://github.com/sbourgoing)
 * Thiago Silva (Pedreiro Digital)
 * [Thomas Mansencal](https://github.com/KelSolaar)
