@@ -9,25 +9,10 @@
         - /home/yourUserName/maya/scripts
 3. Run this code as Python in Maya ScriptEditor
 ``` python
-try:
-    #Use the following line if the scripts is not copied in a maya path
-    import sys
-    #Change the text of line 37 "Your Path To The Project" for the path where you got the project
-    #Ex Win --> sys.path.append("C:/Program Files/dpAutoRigSystem")
-    #Ex Mac --> sys.path.append("/Users/yourUserName/dpAutoRigSystem")
-    #Ex Linux --> sys.path.append("/home/yourUserName/dpAutoRigSystem")
-    sys.path.append("Your Path to the project")
-    
-    from maya import cmds
-    import dpAutoRigSystem
-    from dpAutoRigSystem import dpAutoRig as autoRig
-    from importlib import reload
-    reload(autoRig)
-    autoRigUI = autoRig.DP_AutoRig_UI()
-    print("\ndpAutoRigSystem loaded with success.")
-except:
-    print("Error: importing python modules !!!")
-    print("Make sure the dpAutoRigSystem is in a correct MAYA_PATH directory (C:/Program Files/Autodesk/Maya2011/Python/Lib/site-packages/dpAutoRigSystem), and do not change any file, please.")
+import dpAutoRigSystem
+from dpAutoRigSystem import dpAutoRig
+autoRig = dpAutoRig.Start()
+autoRig.ui()
 ```
 
 Tips
@@ -35,7 +20,7 @@ Tips
 * Attention: Your Maya version and/or yourUserName must be edited.
 
 Videos
-**How to Download, Install and Update the dpAutoRigSystem**
+**How to Download, Install, and Update the dpAutoRigSystem**
 * English: https://youtu.be/tATbwDWb_5o
 * Français: https://youtu.be/KdkJndANYEI
 * Português: https://youtu.be/VKw-_o-znEE
