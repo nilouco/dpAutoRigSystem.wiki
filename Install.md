@@ -4,7 +4,7 @@
         - C:/Users/yourUserName/Documents/maya/scripts
         - C:/Program Files/Autodesk/Maya2011/Python/Lib/site-packages/dpAutoRigSystem
     * MAC
-        - /Users/yourUserName/Library/Preferences/Autodesk/maya/2012-x64/scripts/
+        - /Users/yourUserName/Library/Preferences/Autodesk/maya/scripts/
     * Linux
         - /home/yourUserName/maya/scripts
 3. Run this code as Python in Maya ScriptEditor
@@ -24,3 +24,4 @@ Videos
 * English: https://youtu.be/tATbwDWb_5o
 * Français: https://youtu.be/KdkJndANYEI
 * Português: https://youtu.be/VKw-_o-znEE
+* Doc5 - PT: https://youtu.be/QOe1Few36a4
