@@ -21,7 +21,7 @@ It'll create all the necessary nodes in the viewport as a GuideBase nurbsCurve, 
 
 Here is an example of the guides created using the **Biped** button, where we can see attributes to configure by selecting the Limb module named _Arm_:
 
-<img width="1130" height="857" alt="dpAR_Doc5_wiki_07_BipedGuideExample" src="https://github.com/user-attachments/assets/017c1277-b343-4e41-ba40-7cde2335ab20" />
+![dpAR_Doc5_wiki_07_BipedGuideExample](https://github.com/user-attachments/assets/017c1277-b343-4e41-ba40-7cde2335ab20)
 
 ##### Rigging Options
 * We have some options at the bottom of the Rigging tab to allow us to edit the preferences for building the guides.
