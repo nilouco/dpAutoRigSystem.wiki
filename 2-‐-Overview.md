@@ -15,5 +15,7 @@ Also, there's a powerful rebuilding feature that lets us update our rig whenever
 
 ![dpAR_Doc5_wiki_00_Overview](https://github.com/user-attachments/assets/fc7e7024-2302-4c3e-890d-860c0d0fa161)
 
+![Info](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_info.png) We can click this icon to get help information.
+
 ***
 Doc5: https://youtu.be/LxSB8YoOsQY
