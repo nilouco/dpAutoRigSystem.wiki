@@ -24,7 +24,7 @@ It'll create all the necessary nodes in the viewport as a GuideBase nurbsCurve, 
         + 2 - Cubic
     - _Articulation_: create a joint in the same position as the original joint but with half of its rotation, getting a better deformation (_Jar).
     - _Corrective_: add new joints with corrective setup using the CorrectiveManager setup (_Jcr).
-    - _Main controls_: it'll create extra controllers as a main rotation parent of the ordinary line controllers. They'll have an attribute named subControlDisplay to change the segment controllers' visibility.
+    - _Main controls_: it'll create extra controllers as the main rotation parent of the ordinary line controllers. They'll have an attribute named subControlDisplay to change the segment controllers' visibility.
     - _Deformed by_: useful to integrate with the headDeformers.
     - _reOrient button_: tries to align the guides correctly.
 * If we want to delete a module, the best way is to use the red button "**Delete**" in the UI.
@@ -85,8 +85,6 @@ It will create a chain of joints with ik spline and FK, and a dynamic setup if w
     - The ToParent controller has attributes to set the stretchable and volume variation behaviors.
 > Doc5: https://youtu.be/FTPL5ZExOPQ
 
---
-
 ##### ![Eye](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_eye.png) Eye
 It will create an eye setup with FK and a look at controllers as well. We can choose whether to generate the eyelid setup and whether to include iris, pupils, and specular controllers. The pivot guide option activates a locator to set the rotation center point for the eyelids, which is useful for creating oval cartoony eyes. It's designed to be integrated with the Head module, being a child of the UpperHead locator guide.
 * Built:
@@ -97,7 +95,6 @@ It will create an eye setup with FK and a look at controllers as well. We can ch
     - The Base controller can change the eye size. The EyeScale joint is designed for this purpose and should be skinned to the character's face.
 > Doc5: https://youtu.be/HzKwm_inDIE
 
---
 ##### ![Finger](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_finger.png) Finger
 This module creates a rig for fingers. We can choose the number of phalanges. That will work in ik and FK mode.
 * Built:
@@ -147,22 +144,50 @@ This module creates a limb rig with clavicle, elbow, and wrist for an arm type o
 > Doc5: https://youtu.be/vwVDT7_O6U4
 
 ##### ![Nose](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_nose.png) Nose
-It will create a nose setup to integrate it into the Head module.
+It will create a nose setup to integrate it into the Head module. We have the option to create or not create the nostril setup.
+* Built:
+    - It'll create just a simple setup of joints and controllers like fk mode.
+> Doc5: https://youtu.be/sW2C1c6mUNM
 
 ##### ![Single](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_single.png) Single
 It will create a simple joint position guide for only one joint in the rig. This is very useful to make an indirect skinning passing the skinCluster through a blendShape target as a tweaker additional controller.
+* Built:
+    - The indirect skinning joint (_Jis) will receive direct connections to its transform attributes instead of using constraints. It allows them to be static in the world, even if the character is moving, so it's good to be part of the skinned blendShape target.
+    - If the Holder option is on, the controller for this module will be inactive (hidden), so it doesn't get used during the animation, letting the holder joint static and grab all the non-deformable skinCluster weights of the blendShape target.
+> Doc5: https://youtu.be/9VU8Wa512ZQ
 
 ##### ![Spine](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_spine.png) Spine
-This module creates a spine rig using ribbon system to be more flexible. You can choose the number of middle controls. If integrated to other modules, will receive parent information from Limbs and Head.
+This module creates a spine rig using a ribbon system to be more flexible. You can choose the number of middle controls. We can choose the style of Default or Biped to define the controllers' orientation. It integrates well with other modules, like limbs and head, for example.
+* Built:
+    - It works in ik (ribbon) or FK (Forward Kinematics) mode with the blend attribute in the Option_Ctrl.
+    - There are 2 extreme controllers (Base and Tip) that we can show using the extra Option_Ctrl attributes.
+    - It has a volume variation feature, too.
+> Doc5: https://youtu.be/DMGuHLj83o0
 
 ##### ![Steering](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_steering.png) Steering
-It will create a steering to be integrated into the Wheel modules.
+It will create a steering to be integrated into the wheel modules. If this module is the father of wheel guides, it'll integrate with them automatically.
+* Built:
+    - There are attributes in the Steering_Ctrl as intensity and limit, to control the rotation of the wheels related to the controller Z rotation. They are predefined to work as an ordinary vehicle.
+> Doc5: https://youtu.be/9zW82T9rqMQ
 
 ##### ![Suspension](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_suspension.png) Suspension
-It will create a suspension setup like a piston, very useful in mechanical rigs.
+It will create a suspension setup like a piston, very useful in mechanical rigs. The _FatherB_ field receives the name of the node where we want to parent the Main_B_Ctrl of the setup after creating the rig.
+* Built:
+    - The Main_A_Ctrl will follow the father node of the guide.
+    - The Main_B_Ctrl will follow the chosen node on the guide option attributes.
+    - We'll have some extra controllers, like the UpLoc, to animate the aim-up rotation if we want.
+> Doc5: https://youtu.be/4kk7z1RIwJw
 
 ##### ![Wheel](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_wheel.png) Wheel
-It will create a wheel setup to be integrated into a vehicle rig.
+It will create a wheel setup to be integrated into a vehicle rig. The Geometry field receives the name of the mesh used as a tire to be deformed by the lattice deformer. Using a checkbox, we can activate the steering signal reception only if this guide is parented to a steering guide. The show controls checkbox can be edited in the built rig to display the lattice sub controllers. The FrontLoc shows the direction expected for the wheel to rotate. It's important to choose a good radius from the guide to match the model, and the setup works well.
+* Built:
+    - There will be created an expression to have the wheel auto-rotate feature, and the Wheel_Ctrl will have some attributes to control it.
+    - The start-frame attribute sets the initial frame to reset the rotation to zero.
+    - If we need to, we can change or adjust the radius created. It'll directly impact the auto-rotate, making it avoid glissing.
+    - Setting the steering to 1 makes the father steering setup active.
+    - The try-keep-undo attribute is designed to make the Ctrl+Z behavior ignore the auto-rotate calculus.
+    - If we don't want to have the auto-rotate expression working at all, we can just set the auto-rotate attribute to zero.
+> Doc5: https://youtu.be/jVYgia0oGGo
 
 ***
 
