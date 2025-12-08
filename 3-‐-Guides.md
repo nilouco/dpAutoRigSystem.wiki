@@ -19,9 +19,9 @@ It'll create all the necessary nodes in the viewport as a GuideBase nurbsCurve, 
     - _Mirror_: if we want to create the mirrored guide to the chosen side, usually left/right (X axis = L --> R).
     - _Flip_: if we need to invert the mirrored guide orientation as well.
     - _Curve Degree_: the draw of the nurbsCurve
-        - 0 - Preset = defined by the chosen preset [Classic (old style), Cubic (good for testing), Default (current style)]
-        - 1 - Linear
-        - 2 - Cubic
+        + 0 - Preset = defined by the chosen preset [Classic (old style), Cubic (good for testing), Default (current style)]
+        + 1 - Linear
+        + 2 - Cubic
     - _Articulation_: create a joint in the same position as the original joint but with half of its rotation, getting a better deformation (_Jar).
     - _Corrective_: add new joints with corrective setup using the CorrectiveManager setup (_Jcr).
     - _Main controls_: it'll create extra controllers as a main rotation parent of the ordinary line controllers. They'll have an attribute named subControlDisplay to change the segment controllers' visibility.
@@ -39,13 +39,13 @@ Here is an example of the guides created using the **Biped** button, where we ca
 * When we create a guide, we're instancing a module, and we can edit it using the UI.
     - We can write a guide name in the text field.
     - By clicking on the "**+**" sign, we can open the Guide Info window to edit some attributes of the current selected guides.
-        - _Display annotation_: change the annotated name visibility in the viewport.
-        - _Radius_: same as using the radius guide to define the size of the controllers' shape.
-        - _Shape Size_: change the size of the current guide shapes.
-        - _Color button_: allows us to select the color of the nurbsCurve guides locators in the viewport.
+        + _Display annotation_: change visibility of the annotated name in the viewport.
+        + _Radius_: same as using the radius guide to define the size of the controllers' shape.
+        + _Shape Size_: change the size of the current guide shapes.
+        + _Color button_: allows us to select the color of the nurbsCurve guide locator objects in the viewport.
     - We also have some attributes to edit in the ChannelBox of the selected GuideBase node.
-        - _Pin Guide_: it's handy to pin the selected guide node when we need to move its parent. The pinned guide becomes red. It'll be free again if we change the attribute to off (zero).
-        - _World Size_: scale the guide from the original world zero coordinates or from its parent pivot.
+        + _Pin Guide_: It's handy to pin the selected guide node when we need to move its parent. The pinned guide becomes red. It'll be free again if we change the attribute to off (zero).
+        + _World Size_: scale the guide from the original world zero coordinates or from its parent pivot.
 
 ![dpAR_Doc5_wiki_08_GuideInfo](https://github.com/user-attachments/assets/da34878b-58dd-4f5c-9b97-75ba7c5ce502)
 
@@ -79,27 +79,72 @@ There are 2 kinds of guides in the dpAutoRigSystem:
 ### Standard
 
 ##### ![Chain](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_chain.png) Chain
-It will create a chain of joints with ik, FK, or a dynamic setup.
+It will create a chain of joints with ik spline and FK, and a dynamic setup if we want.
+* Built: 
+    - The first and last ik controllers have auto-orient attributes.
+    - The ToParent controller has attributes to set the stretchable and volume variation behaviors.
 > Doc5: https://youtu.be/FTPL5ZExOPQ
 
+--
+
 ##### ![Eye](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_eye.png) Eye
-It will create an eye setup with FK and a look at controllers as well. We can choose whether to generate the eyelid setup and whether to include iris, pupils, and specular controllers. It's designed to be integrated with the Head module, being a child of the UpperHead locator guide.
+It will create an eye setup with FK and a look at controllers as well. We can choose whether to generate the eyelid setup and whether to include iris, pupils, and specular controllers. The pivot guide option activates a locator to set the rotation center point for the eyelids, which is useful for creating oval cartoony eyes. It's designed to be integrated with the Head module, being a child of the UpperHead locator guide.
+* Built:
+    - There are 2 FK controllers, a main and a sub controller. The main one is designed to activate the eyelids' auto-rotate.
+    - Eyelid controllers have a follow attribute to set up the intensity of the auto eyelid rotation following the look at controller or the main FK controller as well.
+    - Eyelid controllers also have a lot of calibration attributes to adjust the setup to the character rig.
+    - The look at controller has a follow attribute to set up the isolation from the eye's parent node.
+    - The Base controller can change the eye size. The EyeScale joint is designed for this purpose and should be skinned to the character's face.
 > Doc5: https://youtu.be/HzKwm_inDIE
 
+--
 ##### ![Finger](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_finger.png) Finger
-This module creates a rig for fingers. We can choose the number of phalanges. When rigged, the phalange controllers will be FK (forward kinematics), and the main controller will have the attributes to display the phalange controls, and also to rotate them. You can use it as IK too (inverse kinematics).
+This module creates a rig for fingers. We can choose the number of phalanges. That will work in ik and FK mode.
+* Built:
+    - When rigged, the main controller will have attributes to display the phalange controllers, and also to rotate them.
+    - It will work well when using the corrective joints to keep the fingers' deformation volume.
+> Doc5: https://youtu.be/HGd6JwYXIVY
 
 ##### ![FkLine](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_fkLine.png) Fk Line
-This module creates a joint chain with the number of joints desired. When rigged, the controls will be FK (forward kinematics). This is useful to create tails, ears, hairs or simple controls to objects.
+This module creates a joint chain with the number of desired joints. There's a joint at the end of the chain named with the (_JEnd) suffix that shows us the last joint rotation. They can be deleted when the rig is finished, since the purpose is to help the rigger visualize the setup correctly. This module is handy for creating tails, ears, hair, or simple controllers of objects like props.
+* Built:
+    - The controllers will be in FK (forward kinematics). 
+> Doc5: https://youtu.be/mwTSTwjMClI
 
 ##### ![Foot](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_foot.png) Foot
-This module creates a foot rig with reverse foot system. It works fine when integrated with leg type of a limb module.
+This module creates a foot rig with a reverse foot setup. It works fine when integrated with a Limb leg type.
+* Built:
+    - There'll be many reverse foot attributes in the main controller to roll and spin the pivots.
+    - The foot roll angle attribute is designed to set the angle at which the foot will start rolling the middle joint articulation when passing.
+    - Also, we can find the foot roll plant attribute to set the angle at which the point of the foot touches the ground.
+    - We have a show controls attribute to change the visibility of the reverse foot controllers.
+> Doc5: https://youtu.be/5MhZA2xAnHs
 
 ##### ![Head](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_head.png) Head
-This module creates a head and neck rig integrated or no with the father module. There is the functionality of the head follows the chest. This module also include a jaw and chin controls.
+This module creates a head with a neck setup. We can choose to include the jaw, chin, lips, or upper-head features by selecting checkboxes for each. Also, we can add a Deformer that shows the box and locator center nodes to be positioned as needed. There is a great integration with facial using the Facial checkbox, which allows us to choose the facial controllers we want in the rig (brow, eyelid, mouth, lips, sneer, grimace, face) as blendShape or facial joints.
+* Built:
+    - There is a functionality of the head to follow the chest or not, making it with isolated rotation.
+    - We have calibration attributes for these controllers: [Jaw, UpperLip, LowerLip].
+    - The jaw controller automatically moves when we rotate it after a set angle. It's nice to have realistic results.
+    - Lip corner controllers can follow or not follow the jaw, so the animators can work better with the poses.
+    - If we use the Deformer behavior, it'll create the HeadDeformer automatically for us.
+    - If we use the Facial behavior and we have the blendShape nodes with expected named targets on them, the Head will connect to them automatically.
+    - For facial joints (gaming), we need to calibrate several attributes if we need to adjust the predefined poses. It needs better control in the future.
+> Doc5: https://youtu.be/9dFRveCXZWM
 
 ##### ![Limb](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_limb.png) Limb
-This module creates a limb rig with clavicle+elbow+wrist for an arm type or anc+knee+ankle for a leg type. There is the option to reOrient controls that is useful to aim clavicle to shoulder and align the wrist to the elbow. This module works fine in IK or FK with stretch. It also have a good integration with Foot module.
+This module creates a limb rig with clavicle, elbow, and wrist for an arm type or hips, knee, and ankle for a leg type. There is an option to re-orient controllers, which is useful to aim the clavicle to the shoulder and align the wrist to the elbow. The style option allows us to define the biped or quadruped setup behavior. For quadruped style, we recommend using the Quadruped Extra Control because it has more flexibility for animators. We can add bend controllers and choose the number of joints they will have [3, 5, 7]. Also, we can create additional joints and controllers for each ribbon joint (_Jad); there will be 4 new controllers. The align world option is to create the wrist setup with a local offset that animators can use to help them in polishing only one axis if they want.
+* Built:
+    - This module works fine in IK or FK with stretch.
+    - It has a nice soft ik setup to avoid popping during the animation.
+    - We implemented a script node to do the ikFkSnap. We should set 1 to its attribute, and when we blend the ik/FK mode, the controllers will snap automatically.
+    - The clavicle/hips controllers have the auto-rotate behavior depending on the follow attribute intensity value. It's zero by default.
+    - Also, the clavicle/hips, and the wrist/ankle controllers have a sub control display attribute to change the visibility of their extra controllers.
+    - If we have implemented bends (ribbons), we can set the corner controller (elbow, knee) auto-bend attribute to get a curved limb.
+    - Limbs have volume variation attributes in the Option_Ctrl.
+    - Wrist/ankle controllers have length and uniform scale features, too.
+    - When in leg type, it has a good integration with the foot module.
+> Doc5: https://youtu.be/vwVDT7_O6U4
 
 ##### ![Nose](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_nose.png) Nose
 It will create a nose setup to integrate it into the Head module.
