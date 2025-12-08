@@ -14,7 +14,19 @@ It'll create all the necessary nodes in the viewport as a GuideBase nurbsCurve, 
 
 ##### Setup Guides
 * When we select one module guide base, by viewport, outliner, or using the Select button "**S**" (Selection) in the UI, we can have access to some options in the **Edit Selected Module** UI layout.
-* We need to choose the values that we want for each module, like, for example, the mirror, segments, etc. They'll define the setup behavior that will be created.
+* We need to choose the attribute values that we want for each module to define the setup behavior that will be created.
+    - _Segments_: the number of joints/articulations will be created in the setup.
+    - _Mirror_: if we want to create the mirrored guide to the chosen side, usually left/right (X axis = L --> R).
+    - _Flip_: if we need to invert the mirrored guide orientation as well.
+    - _Curve Degree_: the draw of the nurbsCurve
+        - 0 - Preset = defined by the chosen preset [Classic (old style), Cubic (good for testing), Default (current style)]
+        - 1 - Linear
+        - 2 - Cubic
+    - _Articulation_: create a joint in the same position as the original joint but with half of its rotation, getting a better deformation (_Jar).
+    - _Corrective_: add new joints with corrective setup using the CorrectiveManager setup (_Jcr).
+    - _Main controls_: it'll create extra controllers as a main rotation parent of the ordinary line controllers. They'll have an attribute named subControlDisplay to change the segment controllers' visibility.
+    - _Deformed by_: useful to integrate with the headDeformers.
+    - _reOrient button_: tries to align the guides correctly.
 * If we want to delete a module, the best way is to use the red button "**Delete**" in the UI.
 * If we want to duplicate a module guide, we can use the violet button "**Duplicate**" in UI or use the Maya shortcut `Ctrl + D`.
 * Also, if we want to create the rig of just one module, but nothing more, we can use the yellow button "**Rig**" in UI.
@@ -23,8 +35,29 @@ Here is an example of the guides created using the **Biped** button, where we ca
 
 ![dpAR_Doc5_wiki_07_BipedGuideExample](https://github.com/user-attachments/assets/017c1277-b343-4e41-ba40-7cde2335ab20)
 
+##### Edit Modules
+* When we create a guide, we're instancing a module, and we can edit it using the UI.
+    - We can write a guide name in the text field.
+    - By clicking on the "**+**" sign, we can open the Guide Info window to edit some attributes of the current selected guides.
+        - _Display annotation_: change the annotated name visibility in the viewport.
+        - _Radius_: same as using the radius guide to define the size of the controllers' shape.
+        - _Shape Size_: change the size of the current guide shapes.
+        - _Color button_: allows us to select the color of the nurbsCurve guides locators in the viewport.
+    - We also have some attributes to edit in the ChannelBox of the selected GuideBase node.
+        - _Pin Guide_: it's handy to pin the selected guide node when we need to move its parent. The pinned guide becomes red. It'll be free again if we change the attribute to off (zero).
+        - _World Size_: scale the guide from the original world zero coordinates or from its parent pivot.
+
+![dpAR_Doc5_wiki_08_GuideInfo](https://github.com/user-attachments/assets/da34878b-58dd-4f5c-9b97-75ba7c5ce502)
+
 ##### Rigging Options
-* We have some options at the bottom of the Rigging tab to allow us to edit the preferences for building the guides.
+* We have some options at the bottom of the Rigging tab to allow us to edit the preferences for building the guides, including:
+    - Prefix for all nodes.
+    - Display joints after creating the rig.
+    - Hide guide groups in the Outliner (dpAR_Temp_Grp and dpAR_GuideMirror_Grp).
+    - Integrate all modules, rigging them together. If not active, the yellow rig button will be called for all modules individually.
+    - Use Default Render Layer (masterLayer). Obsolete.
+    - Colorize controllers (Left = Red, Blue = Right, Yellow/Cian = Middle).
+    - Use the curve degree presets [0 - Preset, 1 - Linear, 3 - Cubic].
 * If we import some guides from a file, we need to remove the namespace (keeping just the original namespace of `ModuleType__dpAR_###:` because it's the way of the script to find the instanced modules in the scene. So, we need to reload the script to load the imported guides as well.
 > Doc5: https://youtu.be/25CNBXgqwCQ
 
