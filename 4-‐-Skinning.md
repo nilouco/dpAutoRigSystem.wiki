@@ -10,7 +10,7 @@ In the skinning tab, we have all we need to create or edit the skinCluster influ
 
 There are 2 main lists side by side in the UI, respectively:
 * Left: **Joints** (influences on)
-    - List all joints: shows all joints in the scene, even if they weren't designed to deform the models or if they weren't created by this script.
+    - List all joints: shows all joints in the scene, even if they weren't designed to deform the models or if this script didn't create them.
     - List dpAR joints: display only joints created by this script. (Recommended)
     - Checkboxes to list the chosen joint suffixes:
         + Jnt: joints expected to be skinned on the final meshes.
@@ -27,9 +27,9 @@ There are 2 main lists side by side in the UI, respectively:
     - Display log window: show the log after creating the skinCluster node.
     - Text field to mesh name filter (case-sensitive, and separated by space).
 
-The **SKIN** button will create a new skinCluster node with the selected items. If nothing is selected from the listed nodes, everything listed will be used to do it. Then, the next step will be to manually paint the skinning weights using Maya's native tools or another plugin we want.
+The **SKIN** button creates a new skinCluster node with the selected items. If nothing is selected from the listed nodes, everything listed will be used. Then, the next step will be to manually paint the skinning weights using Maya's native tools or another plugin we want.
 
-The **Add** button will add the chosen joints to the selected geometries. If there isn't a skinCluster node yet, it won't change anything.
+The **Add** button adds the chosen joints to the selected geometries. If there isn't a skinCluster node yet, it won't change anything.
 
 The **Remove** button will remove the chosen joints from the connected skinCluster nodes of the selected geometries if they exist.
 
@@ -58,6 +58,6 @@ This script will use the following copy skin weights influence association order
 
 ### SkinCluster Weights IO
 
-There are 2 buttons to export and import the skin weights to the chosen folder, respectively.
+There are 2 buttons to export and import skin weights to the selected folder, respectively.
 
-They use JSON files to store and recover the data.
+It uses JSON files to store and recover the skin weights data.
