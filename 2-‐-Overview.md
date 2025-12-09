@@ -18,4 +18,4 @@ Also, there's a powerful rebuilding feature that lets us update our rig whenever
 ![Info](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_info.png) We can click this icon to get help information.
 
 ***
-Doc5: https://youtu.be/LxSB8YoOsQY
+> Doc5 - Overview: https://youtu.be/LxSB8YoOsQY
