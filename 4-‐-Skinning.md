@@ -2,7 +2,7 @@ In the Skinning tab, we have all we need to create or edit the skinCluster influ
 
 ![dpAR_Doc5_wiki_02_Skinning_Tab](https://github.com/user-attachments/assets/bc908274-2d49-4320-bb5c-cd5b3eba2cc9)
 
-> Doc5 - Skinning tab: https://youtu.be/4IiR4lHC5VU
+> Doc5: [Skinning tab](https://youtu.be/4IiR4lHC5VU)
 
 ## Create SkinCluster
 
