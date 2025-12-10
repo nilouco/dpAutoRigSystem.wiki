@@ -77,34 +77,61 @@ The main controller (like an arrow) has attributes to set the intensity of the d
 
 After creating the setup, we need to parent the `HeadDeformer_Main_Ctrl_Grp` to the controller that we want this setup to follow. By default, if there's a head, it'll automatically parent to it.
 
-![dpAR_Doc5_wiki_14_HeadDeformer](https://github.com/user-attachments/assets/0f202e10-df6b-46bc-b983-5a65e051cfd8)
+![dpAR_Doc5_wiki_14_Tool_HeadDeformer](https://github.com/user-attachments/assets/0f202e10-df6b-46bc-b983-5a65e051cfd8)
 > Doc5 - Head Deformer: https://youtu.be/KOwU7GEctlE
+
+## ![Isolate](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_isolate.png) Isolate
+It's a simple tool for creating a rotation isolating setup for the selected transform node. It works by getting the rotation from the transform's grandfather and connecting the added isolate attribute to it. It's handy for hair or tail setup, for example.
+
+> Doc5 - Isolate: https://youtu.be/qOVdYngEwcA
+
+## ![JointDisplay](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_jointDisplay.png) Joint Display
+This tool has a window with multiple choices for joint draw display, respectively [Bone, Multi-Child as box, None, Joint].
+* UI:
+    - Filter name text field.
+    - Radius: we can set the joint radius using this element.
+    - Scroll fields: they will be populated by the joints in the respective display status.
+    - Move buttons: change the selected joints to left or right in the scroll fields by status.
+    - Change to: an option to directly choose the joint display for all listed joints.
+
+![dpAR_Doc5_wiki_15_Tool_JointDisplay](https://github.com/user-attachments/assets/b36d332a-421f-4546-b69e-bc15cef6ae9d)
+
+When we publish a rig, a validator calls this tool and changes all joint displays to none.
+> Doc5 - Joint Display: https://youtu.be/nVxJJvSNy0M
+
+## ![LimbSpaceSwitch](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_limbSpaceSwitch.png) Limb Space Switch
+The building system automatically calls this tool. It verifies if there are a Spine and a Head module in the rig to create the Limb spaceSwitch. It adds an attribute in the extreme controller (Wrist/Ankle) named follow.
+> Doc5 - Limb Space Switch: https://youtu.be/aPWJkR8KK54
+
+## ![MatchMesh](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_matchMesh.png) Match Mesh
+This script will transfer all vertices' positions from the source mesh (first selection) to the destination mesh (second selection). They need to have the same topology. The two meshes must have different and unique names. It's handy to update the mesh of plugged blendShape targets without losing their connections.
+> Doc5 - Match Mesh: https://youtu.be/hSqHGN47I5k
+
+## ![MotionCapture](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_motionCapture.png) Motion Capture
+This tool is designed to connect the dpAutoRigSystem biped rig setup to the HumanIK motion capture plugin.
+* UI:
+    - Map limb ribbons: it allows the script to set the limb bend controllers to receive the mocap data, or not.
+    - IK/FK Mode: choose for spine, arm, and leg mode.
+    - Processes (phases to configure the setup):
+        + Prepare T-Pose: put the character rig in a T-Pose as much as possible, aligning the axis.
+        + Retargeting HumanIK: it creates a new character definition and sets the setup joints. Then, it creates a custom control rig and sets the predefined controllers. Also, it disables the clavicle/hips auto-rotate (follow) and the ikFkSnap. Resuming, it does the rig retargeting to HumanIK.
+    - Animation:
+        + Timeline button: it will snap to ik all the controllers with baked FK keyframes. That means it transfers the FK to ik all the timeline frames.
+    - Cleanup:
+        + Remove HumanIK: it deletes the HumanIK retargeting and restores the rig setup to default.
+
+![dpAR_Doc5_wiki_16_Tool_MotionCapture](https://github.com/user-attachments/assets/79ee834a-6368-4bd4-b880-cff0707e9ca0)
+
+Here's an example of retargeting and importing an animation:
+
+![dpAR_Doc5_wiki_17_Tool_MotionCapture_Example](https://github.com/user-attachments/assets/8cfdd8af-e979-4b9d-8157-1383a226c871)
+> Doc5 - Motion Capture: https://youtu.be/FHqhEeRGKK0
 
 
 
 
 
 _WIP:_
-## ![Isolate](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_isolate.png) Isolate
-![]()
-> Doc5 - Isolate: https://youtu.be/qOVdYngEwcA
-
-## ![JointDisplay](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_jointDisplay.png) Joint Display
-![]()
-> Doc5 - Joint Display: https://youtu.be/nVxJJvSNy0M
-
-## ![LimbSpaceSwitch](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_limbSpaceSwitch.png) Limb Space Switch
-![]()
-> Doc5 - Limb Space Switch: https://youtu.be/aPWJkR8KK54
-
-## ![MatchMesh](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_matchMesh.png) Match Mesh
-![]()
-> Doc5 - Match Mesh: https://youtu.be/hSqHGN47I5k
-
-## ![MotionCapture](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_motionCapture.png) Motion Capture
-![]()
-> Doc5 - Motion Capture: https://youtu.be/FHqhEeRGKK0
-
 ## ![OneSkeleton](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_oneSkeleton.png) One Skeleton
 ![]()
 > Doc5 - One Skeleton: https://youtu.be/skL-mNuQJE4
