@@ -171,27 +171,63 @@ This tool has an interface to make the renaming task easier in Maya.
 > Doc5: [Renamer](https://youtu.be/E3Tca-TzKFs)
 
 ## ![ReorderAttributes](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_reorderAttr.png) Reorder Attributes
-It's a nice tool to easily reorder the selected attributes in the Channel Box. It works well for multiple selection.
+It's a nice tool to easily reorder the selected attributes in the Channel Box. It works well for multiple selection. It's very intuitive.
 * UI:
-    - Up: move the attribute to above of the next upper visible user-defined (extra) attribute.
-    - Down: move the attribute to bellow of the next lower visible user-defined (extra) attribute.
+    - Up: move the selected attribute to above of the next upper visible user-defined (extra) attribute.
+    - Down: move the selected attribute to below of the next lower visible user-defined (extra) attribute.
 
 ![dpAR_Doc5_wiki_20_Tool_ReorderAttr](https://github.com/user-attachments/assets/fdf62a3a-f709-46cd-9929-35e3796dc269)
 > Doc5: [Reorder Attributes](https://youtu.be/Uiqbx6EOoMA)
 
 ## ![Rivet](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_rivet.png) Rivet
+This tool helps us attach nodes to a geometry surface. It creates a setup using a follicle, groups, and utility nodes.
+* UI:
+    - Create tab:
+        + Geometry: a button to load the selected node name in the text field. It'll be used as the geometry to attach the rivet.
+        + Add/Remove: buttons to load or remove selected nodes in the scroll list of nodes to be attached by the rivet.
+        + Attach Translate.
+        + Attach Rotate.
+        + Create group to constrain: it'll add a new zero-out group to the node and apply the rivet setup on it.
+        + Add invert setup to avoid double transformation: it'll add a multiply-divide to multiply the translate and/or rotate attributes by -1.
+        + Create FaceToRivet geometry: it'll make a simplified copy of the mesh with optimized UVs to receive the rivet follicles and deform it by the loaded geometry to attach using a morph-deformer or a wrap-deformer.
+    - Remove tab:
+        + Select All: a button to select all the listed rivet controllers in the scroll list.
+        + Refresh: updates the scroll list of the rivet controllers.
+        + Filter: there's a text field to filter the name showing in the scroll list.
+        + Scroll list: shows the controllers with rivet setup.
+        + Remove Rivet: a button to delete the rivet setup of the selected controller and return the hierarchy as it was before.
 
+![dpAR_Doc5_wiki_21_Tool_Rivet_UI](https://github.com/user-attachments/assets/97290940-78d6-4ada-8e82-f2c8d312d7a8) 
+![dpAR_Doc5_wiki_22_Tool_Rivet_Remove](https://github.com/user-attachments/assets/ffac46d4-8eca-4c3d-b9fe-17862f09e825)
+> [!IMPORTANT]
+> _Requirement_: This rivet setup depends on the mesh `UVs` to work well.
 
-
-
-![]()
 > Doc5: [Rivet](https://youtu.be/l_VAQPcZ1AY)
 
-_WIP:_
 ## ![TargetMirror](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_targetMirror.png) Target Mirror
-![]()
+It's a useful tool to create blendShape target mirrors.
+* UI:
+    - Original Model: a button to load the neutral geometry mesh to be used as a base to be copied from.
+    - Add/Remove: buttons to add or remove the selected nodes to the target scroll list.
+    - Auto rename: automatically replace the duplicated target node using the _from_ and _to_ text fields. Usually from left (L_) to right (R_).
+    - Axis: choose the direction it will be mirrored. _X_ by default.
+    - Mirror position: set the duplicated and mirrored node position in opposition to the given target node.
+    - Clear Undo: after duplicating and mirroring one target, the script will flush the undo to clean up the computer memory. It'll be better for the RAM because Maya will fill it quickly. This makes the processes faster, too. (Recommended).
+    - Check history: verify if there are any input history nodes to avoid using the original base mesh deformed.
+    - Do Mirror Targets!: a button to run this script.
+
+![dpAR_Doc5_wiki_23_Tool_TargetMirror](https://github.com/user-attachments/assets/16149ce5-7939-45d9-9a41-802a08555f67)
+> [!TIP]
+> Before running this script, we recommend you create a wrap deformer between 2 temporary cubes using the options below (image), and delete them after. That will store the Maya user preferences of the wrap deformer. So the script will work much better and faster.
+
+![dpAR_Doc5_wiki_24_Tool_WrapOptions](https://github.com/user-attachments/assets/d4ce45a2-7371-4c46-bc2b-06433b933459)
 > Doc5: [Target Mirror](https://youtu.be/ZHSoW5S87j8)
 
+
+
+
+
+_WIP:_
 ## ![UpdateGuides](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_updateGuides.png) Update Guides
 ![]()
 > Doc5: [Update Guides](https://youtu.be/94VB7S0PYgA)
