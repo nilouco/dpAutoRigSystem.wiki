@@ -8,11 +8,11 @@ To create a guide, we can use the left buttons.
 
 It'll create all the necessary nodes in the viewport as a GuideBase nurbsCurve, a radius-circle guide, and locators to define the joints' positions. Also, it'll mount a new module instance in the UI, making configuration easy.
 
-##### Hierarchy
+## Hierarchy
 * We need to parent guides together to mount one hierarchy of controllers in the built rig setup.
 * Also, if the rig is already generated, we can parent new guides to any existing controller, and if we use the main green rig button "**RIG (all existing modules)**", the created modules will be automatically integrated into the existing rig setup.
 
-##### Setup Guides
+## Setup Guides
 * When we select one module guide base, by viewport, outliner, or using the Select button "**S**" (Selection) in the UI, we can have access to some options in the **Edit Selected Module** UI layout.
 * We need to choose the attribute values that we want for each module to define the setup behavior that will be created.
     - _Segments_: the number of joints/articulations will be created in the setup.
@@ -35,7 +35,7 @@ Here is an example of the guides created using the **Biped** button, where we ca
 
 ![dpAR_Doc5_wiki_07_BipedGuideExample](https://github.com/user-attachments/assets/017c1277-b343-4e41-ba40-7cde2335ab20)
 
-##### Edit Modules
+## Edit Modules
 * When we create a guide, we're instancing a module, and we can edit it using the UI.
     - We can write a guide name in the text field.
     - By clicking on the "**+**" sign, we can open the Guide Info window to edit some attributes of the current selected guides.
@@ -49,7 +49,7 @@ Here is an example of the guides created using the **Biped** button, where we ca
 
 ![dpAR_Doc5_wiki_08_GuideInfo](https://github.com/user-attachments/assets/da34878b-58dd-4f5c-9b97-75ba7c5ce502)
 
-##### Rigging Options
+## Rigging Options
 * We have some options at the bottom of the Rigging tab to allow us to edit the preferences for building the guides, including:
     - Prefix for all nodes.
     - Display joints after creating the rig.
@@ -61,7 +61,7 @@ Here is an example of the guides created using the **Biped** button, where we ca
 * If we import some guides from a file, we need to remove the namespace (keeping just the original namespace of `ModuleType__dpAR_###:` because it's the way of the script to find the instanced modules in the scene. So, we need to reload the script to load the imported guides as well.
 > Doc5 - Options - Import: https://youtu.be/25CNBXgqwCQ
 
-##### Creating the Rig
+## Creating the Rig
 * When everything is right about the guides, that means:
     - The guides are well placed, with respective positions and orientation for the joints.
     - The options and attributes are well configured.
@@ -70,22 +70,22 @@ Here is an example of the guides created using the **Biped** button, where we ca
 
 ***
 
-## Modules
+# Modules
 
 There are 2 kinds of guides in the dpAutoRigSystem:
 * _**Standard**_: base modules of specific setups.
 * _**Integrated**_: templates of combined standard modules with proper parenting and configuration to build desired complex rigs.
 
-### Standard
+## Standard
 
-##### ![Chain](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_chain.png) Chain
+### ![Chain](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_chain.png) Chain
 It will create a chain of joints with ik spline and FK, and a dynamic setup if we want.
 * Built: 
     - The first and last ik controllers have auto-orient attributes.
     - The ToParent controller has attributes to set the stretchable and volume variation behaviors.
 > Doc5 - Chain: https://youtu.be/FTPL5ZExOPQ
 
-##### ![Eye](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_eye.png) Eye
+### ![Eye](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_eye.png) Eye
 It will create an eye setup with FK and a look at controllers as well. We can choose whether to generate the eyelid setup and whether to include iris, pupils, and specular controllers. The pivot guide option activates a locator to set the rotation center point for the eyelids, which is useful for creating oval cartoony eyes. It's designed to be integrated with the Head module, being a child of the UpperHead locator guide.
 * Built:
     - There are 2 FK controllers, a main and a sub controller. The main one is designed to activate the eyelids' auto-rotate.
@@ -95,20 +95,20 @@ It will create an eye setup with FK and a look at controllers as well. We can ch
     - The Base controller can change the eye size. The EyeScale joint is designed for this purpose and should be skinned to the character's face.
 > Doc5 - Eye: https://youtu.be/HzKwm_inDIE
 
-##### ![Finger](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_finger.png) Finger
+### ![Finger](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_finger.png) Finger
 This module creates a rig for fingers. We can choose the number of phalanges. That will work in ik and FK mode.
 * Built:
     - When rigged, the main controller will have attributes to display the phalange controllers, and also to rotate them.
     - It will work well when using the corrective joints to keep the fingers' deformation volume.
 > Doc5 - Finger: https://youtu.be/HGd6JwYXIVY
 
-##### ![FkLine](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_fkLine.png) Fk Line
+### ![FkLine](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_fkLine.png) Fk Line
 This module creates a joint chain with the number of desired joints. There's a joint at the end of the chain named with the (_JEnd) suffix that shows us the last joint rotation. They can be deleted when the rig is finished, since the purpose is to help the rigger visualize the setup correctly. This module is handy for creating tails, ears, hair, or simple controllers of objects like props.
 * Built:
     - The controllers will be in FK (forward kinematics). 
 > Doc5 - FkLine: https://youtu.be/mwTSTwjMClI
 
-##### ![Foot](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_foot.png) Foot
+### ![Foot](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_foot.png) Foot
 This module creates a foot rig with a reverse foot setup. It works fine when integrated with a Limb leg type.
 * Built:
     - There'll be many reverse foot attributes in the main controller to roll and spin the pivots.
@@ -117,7 +117,7 @@ This module creates a foot rig with a reverse foot setup. It works fine when int
     - We have a show controls attribute to change the visibility of the reverse foot controllers.
 > Doc5 - Foot: https://youtu.be/5MhZA2xAnHs
 
-##### ![Head](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_head.png) Head
+### ![Head](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_head.png) Head
 This module creates a head with a neck setup. We can choose to include the jaw, chin, lips, or upper-head features by selecting checkboxes for each. Also, we can add a Deformer that shows the box and locator center nodes to be positioned as needed. There is a great integration with facial using the Facial checkbox, which allows us to choose the facial controllers we want in the rig (brow, eyelid, mouth, lips, sneer, grimace, face) as blendShape or facial joints.
 * Built:
     - There is a functionality of the head to follow the chest or not, making it with isolated rotation.
@@ -129,7 +129,7 @@ This module creates a head with a neck setup. We can choose to include the jaw, 
     - For facial joints (gaming), we need to calibrate several attributes if we need to adjust the predefined poses. It needs better control in the future.
 > Doc5 - Head: https://youtu.be/9dFRveCXZWM
 
-##### ![Limb](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_limb.png) Limb
+### ![Limb](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_limb.png) Limb
 This module creates a limb rig with clavicle, elbow, and wrist for an arm type or hips, knee, and ankle for a leg type. There is an option to re-orient controllers, which is useful to aim the clavicle to the shoulder and align the wrist to the elbow. The style option allows us to define the biped or quadruped setup behavior. For quadruped style, we recommend using the Quadruped Extra Control because it has more flexibility for animators. We can add bend controllers and choose the number of joints they will have [3, 5, 7]. Also, we can create additional joints and controllers for each ribbon joint (_Jad); there will be 4 new controllers. The align world option is to create the wrist setup with a local offset that animators can use to help them in polishing only one axis if they want.
 * Built:
     - This module works fine in IK or FK with stretch.
@@ -143,20 +143,20 @@ This module creates a limb rig with clavicle, elbow, and wrist for an arm type o
     - When in leg type, it has a good integration with the foot module.
 > Doc5 - Limb: https://youtu.be/vwVDT7_O6U4
 
-##### ![Nose](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_nose.png) Nose
+### ![Nose](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_nose.png) Nose
 It will create a nose setup to integrate it into the Head module. We have the option to create or not create the nostril setup.
 * Built:
     - It'll create just a simple setup of joints and controllers like fk mode.
 > Doc5 - Nose: https://youtu.be/sW2C1c6mUNM
 
-##### ![Single](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_single.png) Single
+### ![Single](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_single.png) Single
 It will create a simple joint position guide for only one joint in the rig. This is very useful to make an indirect skinning passing the skinCluster through a blendShape target as a tweaker additional controller.
 * Built:
     - The indirect skinning joint (_Jis) will receive direct connections to its transform attributes instead of using constraints. It allows them to be static in the world, even if the character is moving, so it's good to be part of the skinned blendShape target.
     - If the Holder option is on, the controller for this module will be inactive (hidden), so it doesn't get used during the animation, letting the holder joint static and grab all the non-deformable skinCluster weights of the blendShape target.
 > Doc5 - Single: https://youtu.be/9VU8Wa512ZQ
 
-##### ![Spine](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_spine.png) Spine
+### ![Spine](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_spine.png) Spine
 This module creates a spine rig using a ribbon system to be more flexible. You can choose the number of middle controls. We can choose the style of Default or Biped to define the controllers' orientation. It integrates well with other modules, like limbs and head, for example.
 * Built:
     - It works in ik (ribbon) or FK (Forward Kinematics) mode with the blend attribute in the Option_Ctrl.
@@ -164,13 +164,13 @@ This module creates a spine rig using a ribbon system to be more flexible. You c
     - It has a volume variation feature, too.
 > Doc5 - Spine: https://youtu.be/DMGuHLj83o0
 
-##### ![Steering](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_steering.png) Steering
+### ![Steering](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_steering.png) Steering
 It will create a steering to be integrated into the wheel modules. If this module is the father of wheel guides, it'll integrate with them automatically.
 * Built:
     - There are attributes in the Steering_Ctrl as intensity and limit, to control the rotation of the wheels related to the controller Z rotation. They are predefined to work as an ordinary vehicle.
 > Doc5 - Steering: https://youtu.be/9zW82T9rqMQ
 
-##### ![Suspension](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_suspension.png) Suspension
+### ![Suspension](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_suspension.png) Suspension
 It will create a suspension setup like a piston, very useful in mechanical rigs. The _FatherB_ field receives the name of the node where we want to parent the Main_B_Ctrl of the setup after creating the rig.
 * Built:
     - The Main_A_Ctrl will follow the father node of the guide.
@@ -178,7 +178,7 @@ It will create a suspension setup like a piston, very useful in mechanical rigs.
     - We'll have some extra controllers, like the UpLoc, to animate the aim-up rotation if we want.
 > Doc5 - Suspension: https://youtu.be/4kk7z1RIwJw
 
-##### ![Wheel](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_wheel.png) Wheel
+### ![Wheel](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_wheel.png) Wheel
 It will create a wheel setup to be integrated into a vehicle rig. The Geometry field receives the name of the mesh used as a tire to be deformed by the lattice deformer. Using a checkbox, we can activate the steering signal reception only if this guide is parented to a steering guide. The show controls checkbox can be edited in the built rig to display the lattice sub controllers. The FrontLoc shows the direction expected for the wheel to rotate. It's important to choose a good radius from the guide to match the model, and the setup works well.
 * Built:
     - There will be created an expression to have the wheel auto-rotate feature, and the Wheel_Ctrl will have some attributes to control it.
@@ -191,32 +191,32 @@ It will create a wheel setup to be integrated into a vehicle rig. The Geometry f
 
 ***
 
-### Integrated
+## Integrated
 
-##### ![Arm](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_arm.png) Arm
+### ![Arm](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_arm.png) Arm
 This scripted module creates a basic arm guide, with fingers parented to an arm type of a limb module.
 > Doc5 - Arm: https://youtu.be/WGWja7G0obg
 
-##### ![Bike](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_bike.png) Bike
+### ![Bike](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_bike.png) Bike
 This scripted module creates a bike setup of combined guides of wheels and fkLines modules. There are options for simple or complete guides.
 > Doc5 - Bike: https://youtu.be/GmdSE6hHCKA
 
-##### ![Biped](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_biped.png) Biped
+### ![Biped](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_biped.png) Biped
 This scripted module creates a simple or complete biped setup, with all guides already parented using the correct mirror settings and a good name convention. We just need to place the guides in the correct location, set the guides' attributes, and click on the green "**RIG (all existing modules)**" button.
 > Doc5 - Biped: https://youtu.be/K68711rGfWQ
 
-##### ![Car](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_car.png) Car
+### ![Car](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_car.png) Car
 This scripted module creates a simple or complete car setup of combined guides with wheels, steering, and fkLines ready to build a vehicle rig.
 > Doc5 - Car: https://youtu.be/wQPbpGFTTJg
 
-##### ![Leg](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_leg.png) Leg
+### ![Leg](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_leg.png) Leg
 This scripted module creates a basic leg setup of combined guides with a foot parented to a leg type of a limb module. If we choose the complete mode it'll add some fkLines as toes.
 > Doc5 - Leg: https://youtu.be/Gtm6dPAO5Wk
 
-##### ![Quadruped](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_quadruped.png) Quadruped
+### ![Quadruped](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_quadruped.png) Quadruped
 This scripted module creates a basic quadruped setup of combined guides with limb guides as leg quadruped type parented to a spine guide, a head, an eye, a fkLine as a simple tail, and an ear using fkLine guides, too. By default, it'll set the limbs as quadruped-extra-control style.
 > Doc5 - Quadruped: https://youtu.be/zJ_TVKe7ehQ
 
-##### ![Tweaks](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_tweaks.png) Tweaks
+### ![Tweaks](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_tweaks.png) Tweaks
 This scripted module creates simple or complete tweak guides with single modules very useful to improve the facial rig. We can choose to use it for Animation (with blendShapes) or Gaming (with joints to skinning). It works well if integrated with a head guide.
 > Doc5 - Tweaks: https://youtu.be/rlXOBO-YPhE
