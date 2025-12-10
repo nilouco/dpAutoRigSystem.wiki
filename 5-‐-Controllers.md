@@ -2,7 +2,7 @@ In the Controllers tab, we have all we need to create or edit controller shapes.
 
 ![dpAR_Doc5_wiki_03_Controllers_Tab](https://github.com/user-attachments/assets/b2d03f86-2eb0-4929-9fcd-2c3c49e05f49)
 
-> Doc5 - Controller tab: https://youtu.be/kR7DGxfrWtY
+> Doc5: [Controller tab](https://youtu.be/kR7DGxfrWtY)
 
 ---
 
