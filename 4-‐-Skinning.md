@@ -1,12 +1,10 @@
-In the skinning tab, we have all we need to create or edit the skinCluster influences.  
+In the Skinning tab, we have all we need to create or edit the skinCluster influences.  
 
 ![dpAR_Doc5_wiki_02_Skinning_Tab](https://github.com/user-attachments/assets/bc908274-2d49-4320-bb5c-cd5b3eba2cc9)
 
 > Doc5 - Skinning tab: https://youtu.be/4IiR4lHC5VU
 
----
-
-### Create SkinCluster
+## Create SkinCluster
 
 There are 2 main lists side by side in the UI, respectively:
 * Left: **Joints** (influences on)
@@ -37,9 +35,7 @@ This script uses these options to bind the skin:
 
 ![dpAR_Doc5_wiki_09_BindSkin_Options](https://github.com/user-attachments/assets/1bf8bc26-9c63-4c4c-81e5-3bcb23dd996e)
 
----
-
-### Copy Skinning
+## Copy Skinning
 
 We can choose 2 types of the copy skinning method:
 * closestPoint: finding the nearest vertex to transfer the skinning weights.
@@ -54,9 +50,7 @@ This script will use the following copy skin weights influence association order
 2. One-to-one
 3. None
 
----
-
-### SkinCluster Weights IO
+## SkinCluster Weights IO
 
 There are 2 buttons to export and import skin weights to the selected folder, respectively.
 
