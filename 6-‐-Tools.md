@@ -1,6 +1,6 @@
 In the Tools tab, we can find useful tools to help the rigging process.
 
-##### ![CopyPasteAttr](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_copyPasteAttr.png) Copy Paste Attribute
+## ![CopyPasteAttr](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_copyPasteAttr.png) Copy Paste Attribute
 It lets us easily transfer attribute values from the source item (the first selected node) to the destination items (the second and beyond selected nodes).
 * UI:
     - Copy Attributes: it'll grab the selected channel box attributes, or all displayed attributes if no attribute is currently selected. It stores the values in the memory.
@@ -10,7 +10,7 @@ It lets us easily transfer attribute values from the source item (the first sele
 ![dpAR_Doc5_wiki_04_Tool_CopyPasteAttr](https://github.com/user-attachments/assets/30adeabc-4e81-4da0-a665-d89601e05c6e)
 > Doc5 - Copy Paste Attributes: https://youtu.be/M8Md1ra4H7U
 
-##### ![CorrectionManager](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_correctionManager.png) Correction Manager
+## ![CorrectionManager](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_correctionManager.png) Correction Manager
 It's a powerful tool to read poses to activate correctives. The idea is to get the input values from angles or distances and calculate the intensity of the output value that will be used as a corrective driver. We can use it to drive joints, blendShapes, or whatever we want. The concept is that we have a network node storing all linked nodes' connection info and their values, and we use the UI to help us set these values and behaviors.
 * UI:
     - Create: a button to add a new network node in the scene to read the integration between the 2 selected nodes and the given name.
