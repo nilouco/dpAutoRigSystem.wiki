@@ -1,0 +1,238 @@
+In the Validator tab, we find many modules to help us with sanitizing diagnostics and fixing issues. The concept is to identify potential problems and try to automatically solve them. Also, we can see these modules as helpers to review our rig and make sure that everything is working well as expected.
+
+# Checkin
+These validators are designed to verify and fix the modeling before starting the rigging.
+
+## ![VaccineCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_vaccineCleaner.png) Vaccine Cleaner
+This validator ...
+> Doc5: [Vaccine Cleaner](https://youtu.be/ZgS6UF2Wxds)
+
+## ![ImportReference](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_importReference.png) Import Referenced File
+This validator 
+> Doc5: [Import Reference](https://youtu.be/7Ny1Bh5wquM)
+
+## ![NamespaceCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_namespaceCleaner.png) Namespace Cleaner
+This validator 
+> Doc5: [Namespace Cleaner](https://youtu.be/t1bo_KXpejM)
+
+## ![UnlockInitialShadingGroup](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_unlockInitialShadingGroup.png) Unlock InitialShadingGroup
+This validator 
+> Doc5: [Unlock InitialShadingGroup](https://youtu.be/FXr0GFL5vRE)
+
+## ![ShowBPCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_showBPCleaner.png) ShowBP Cleaner
+This validator 
+> Doc5: [ShowBP Cleaner](https://youtu.be/nqUue6fYyyk)
+
+## ![DuplicatedName](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_duplicatedName.png) Duplicated Name
+This validator 
+> Doc5: [Duplicated Name](https://youtu.be/2DVKZ_Nr9wU)
+
+## ![ParentedGeometry](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_parentedGeometry.png) Parented Geometry
+This validator 
+> Doc5: [Parented Geometry](https://youtu.be/KhnQjNcWCk0)
+
+## ![OneVertex](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_oneVertex.png) One Vertex
+This validator 
+> Doc5: [One Vertex](https://youtu.be/vjWD-Cr8gUA)
+
+## ![TFaceCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_tFaceCleaner.png) T Face Cleaner
+This validator 
+> Doc5: [T Face Cleaner](https://youtu.be/iQ1XdtrW8RA)
+
+## ![LaminaFaceCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_laminaFaceCleaner.png) Lamina Face Cleaner
+This validator 
+> Doc5: [Lamina Face Cleaner](https://youtu.be/o3JoE8JtWUI)
+
+## ![NonManifoldCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_nonManifoldCleaner.png) NonManifold Cleaner
+This validator 
+> Doc5: [NonManifold Cleaner](https://youtu.be/iycki_q4Les)
+
+## ![NonQuadFace](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_nonQuadFace.png) Non Quad Face
+This validator 
+> Doc5: [Non Quad Face](https://youtu.be/ao5kxLu7ih8)
+
+## ![BorderGap](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_borderGap.png) Border Gap
+This validator 
+> Doc5: [Border Gap](https://youtu.be/nA4WZpRlDvg)
+
+## ![RemainingVertexCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_remainingVertexCleaner.png) Remaining Vertex Cleaner
+This validator 
+> Doc5: [Remaining Vertex Cleaner](https://youtu.be/ghvmqFUnQIo)
+
+## ![ColorPerVertexCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_colorPerVertexCleaner.png) ColorPerVertex clener
+This validator 
+> Doc5: [ColorPerVertex Cleaner](https://youtu.be/oLd-MC3lJ3A)
+
+## ![UnlockNormals](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_unlockNormals.png) Unlock Normals
+This validator 
+> Doc5: [Unlock Normals](https://youtu.be/S_2VE8wYBcM)
+
+## ![InvertedNormals](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_invertedNormals.png) Inverted Normals
+This validator 
+> Doc5: [Inverted Normals](https://youtu.be/w1P2cn5aGn0)
+
+## ![SoftenEdges](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_softenEdges.png) Soften Edges
+This validator 
+> Doc5: [Soften Edges](https://youtu.be/ySo7Lttkfko)
+
+## ![OverrideCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_overrideCleaner.png) Override Cleaner
+This validator 
+> Doc5: [Override Cleaner](https://youtu.be/GGNcWvEwX3I)
+
+## ![UnlockAttributes](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_unlockAttributes.png) Unlock Attributes
+This validator 
+> Doc5: [Unlock Attributes](https://youtu.be/LHIJawCUD0w)
+
+## ![FreezeTransform](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_freezeTransform.png) Freeze Transform
+This validator 
+> Doc5: [Freeze Transform](https://youtu.be/72ycj8u0onQ)
+
+## ![GeometryHistory](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_geometryHistory.png) Geometry History
+This validator 
+> Doc5: [Geometry History](https://youtu.be/mtjaHMcxEmk)
+
+---
+
+# Checkout
+These validators are designed to verify and fix the rig setup after it's done and ready to be published to animation.\
+The main goal is to review the rig setup and compile it into a better animable rig, which means changing some things to have a lighter and faster rig to animate.
+
+## ![CycleChecker](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_cycleChecker.png) Cycle checker
+This validator 
+> Doc5: [Cycle Cheker](https://youtu.be/tJNZysAmC8E)
+
+## ![BrokenRivets](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_brokenRivet.png) Broken Rivets
+This validator 
+> Doc5: [Broken Rivets](https://youtu.be/5eV6Na5AY6Y)
+
+## ![KeyframeCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_keyframeCleaner.png) Keyframe Cleaner
+This validator 
+> Doc5: [Keyframe Cleaner](https://youtu.be/zQVbbnNtj3Q)
+
+## ![NgSkinToolsCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_ngskintoolsCleaner.png) NgSkinTools Cleaner
+This validator 
+> Doc5: [NgSkinTools Cleaner](https://youtu.be/oj2GVtJe6iA)
+
+## ![BrokenNetworkCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_brokenNetCleaner.png) Broken Network Cleaner
+This validator 
+> Doc5: [Broken Network Cleaner](https://youtu.be/Sl-9TVjxYmA)
+
+## ![ColorSetCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_colorSetCleaner.png) ColorSet Cleaner
+This validator 
+> Doc5: [ColorSet Cleaner](https://youtu.be/dCgfiMrN0a0)
+
+## ![HideDataGrp](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_hideDataGrp.png) Hide Data_Grp
+This validator 
+> Doc5: [Hide DataGrp](https://youtu.be/Ctf0qY_cCOc)
+
+## ![OutlinerCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_outlinerCleaner.png) Outliner Cleaner
+This validator 
+> Doc5: [Outliner Cleaner](https://youtu.be/bkgzLSU6GLM)
+
+## ![SideCalibration](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_sideCalibration.png) Side Calibration
+This validator 
+> Doc5: [Side Calibration](https://youtu.be/EeYf61s6sWg)
+
+## ![BlendShapeTargetCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_targetCleaner.png) BlendShape Target Cleaner
+This validator 
+> Doc5: [BlendShape Target Cleaner](https://youtu.be/5Y8Y4jz5nDY)
+
+## ![UnknownNodesCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_unknownNodesCleaner.png) Unknown Nodes Cleaner
+This validator 
+> Doc5: [Unknown Nodes Cleaner](https://youtu.be/jhv2CobsLuI)
+
+## ![UnusedNodeCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_unusedNodeCleaner.png) Unused Node Cleaner
+This validator 
+> Doc5: [Unused Node Cleaner](https://youtu.be/TWY0vGYF32I)
+
+## ![Prune Skin Weights](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_pruneSkinWeights.png) Prune Skin Weights
+This validator 
+> Doc5: [Prune Skin Weights](https://youtu.be/SoGoPPKPxG4)
+
+## ![UnusedSkinCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_unusedSkinCleaner.png) Unused Skin Cleaner
+This validator 
+> Doc5: [Unused Skin Cleaner](https://youtu.be/2W-tc0XQMkg)
+
+## ![EnvelopeChecker](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_envelopeChecker.png) Envelope Checker
+This validator 
+> Doc5: [Envelope Checker](https://youtu.be/UdHJsqHsjic)
+
+## ![ScalableDeformerChecker](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_scalableDeformerChecker.png) Scalable Deformer Checker
+This validator 
+> Doc5: [Scalable Deformer Checker](https://youtu.be/4Ph23u2uPZQ)
+
+## ![WIPCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_WIPCleaner.png) WIP Cleaner
+This validator 
+> Doc5: [WIP Cleaner](https://youtu.be/Ns6khHxwLYs)
+
+## ![ExitEditMode](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_exitEditMode.png) Exit Edit Mode
+This validator 
+> Doc5: [Exit Edit Mode](https://youtu.be/7fl5CSQfpVg)
+
+## ![HideCorrectives](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_hideCorrectives.png) Hide Correctives
+This validator 
+> Doc5: [Hide Correctives](https://youtu.be/ODx3mqdGygA)
+
+## ![ControllerTag](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_controllerTag.png) Controller Tag
+This validator 
+> Doc5: [Controller Tag](https://youtu.be/QpMw5P_fwgE)
+
+## ![ControlsHierarchy](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_controlsHierarchy.png) Controls Hierarchy
+This validator 
+> Doc5: [Controls Hierarchy](https://youtu.be/IyfVGciEFF4)
+
+## ![DisplayLayers](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_displayLyr.png) Display Layers
+This validator 
+> Doc5: [Display Layers](https://youtu.be/Mhnh9GxE9HM)
+
+## ![ResetPose](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_resetPose.png) Reset Pose
+This validator 
+> Doc5: [Reset Pose](https://youtu.be/_ELUsGTf7Zs)
+
+## ![JointEndCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_jointEndCleaner.png) Joint End Cleaner
+This validator 
+> Doc5: [Joint End Cleaner](https://youtu.be/jrKyTe9LENo)
+
+## ![TweakNodeCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_tweakNodeCleaner.png) Tweak Node Cleaner
+This validator 
+> Doc5: [Tweak Node Cleaner](https://youtu.be/iNhh7-D2Sy4)
+
+## ![RemapValue to SetRange](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_remapValueToSetRange.png) RemapValue to SetRange
+This validator 
+> Doc5: [RemapValue to SetRange](https://youtu.be/P-xjTqRHuDk)
+
+## ![HideAllJoints](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_hideAllJoints.png) Hide All Joints
+This validator 
+> Doc5: [Hide All Joints](https://youtu.be/BLgrK1rAC9Q)
+
+## ![PassthroughAttributes](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_passthroughAttributes.png) Passthrough Attributes
+This validator 
+> Doc5: [Passthrough Attributes](https://youtu.be/8qKZ65nwKyI)
+
+## ![ProxyCreator](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_proxyCreator.png) Proxy Creator
+This validator 
+> Doc5: [Proxy Creator](https://youtu.be/erYFqMvjSWY)
+
+## ![EmptyTransformCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_emptyTransformCleaner.png) Empty Transform Cleaner
+This validator 
+> Doc5: [Empty Transform Cleaner](https://youtu.be/WDWmPG8xQAk)
+
+## ![BindPoseCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_bindPoseCleaner.png) BindPose Cleaner
+This validator 
+> Doc5: [BindPose Cleaner](https://youtu.be/ZgN_VCKhO5k)
+
+## ![Cleanup](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_cleanup.png) Cleanup
+This validator 
+> Doc5: [Cleanup](https://youtu.be/r2rjfbceHuU)
+
+---
+
+# AddOn
+We can have some extra validator modules to do specific tasks for us. If you set a pipeline, you can have some addons for each studio or project, depending on each requirements. They will run before all other checkout modules.
+* Folder: `dpAddOns` in the pipeline directory that contains the **dpPipelineInfo.json**
+
+---
+
+# Finishing
+If we need to run some validator modules after all the processes, here's the place to add new validators that depend on the other modules being finished to work well.
+* Folder: `dpFinishing` in the pipeline directory that contains the **dpPipelineInfo.json**
