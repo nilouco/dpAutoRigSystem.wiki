@@ -54,22 +54,22 @@ This validator checks if there are child meshes of another mesh. We should avoid
 > Doc5: [Parented Geometry](https://youtu.be/KhnQjNcWCk0)
 
 ## ![OneVertex](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_oneVertex.png) One Vertex
-This validator checks the mesh topology to find a non-manifold one vertex.
-* Fix: it can't fix the issue automatically, because we see a separate mesh method as a brutal force to solve this situation, sorry[^1].
+This validator checks the mesh topology to find a non-manifold one vertex.[^1]
+* Fix: it can't fix the issue automatically, because we see a separate mesh method as a brutal force to solve this situation, sorry.
 
 ![dpAR_Doc5_wiki_33_Validator_Checkin_OneVertex](https://github.com/user-attachments/assets/66c2f5a4-8e64-48cb-889b-9af753d7a630)
 > Doc5: [One Vertex](https://youtu.be/vjWD-Cr8gUA)
 
 ## ![TFaceCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_tFaceCleaner.png) T Face Cleaner
-It verifies if there are T-Face non-manifold edges in the meshes' topology in the scene.
-* Fix: it can't fix the issue automatically, because we see a separate mesh method as a brutal force to solve this situation, sorry[^1].
+It verifies if there are T-Face non-manifold edges in the meshes' topology in the scene.[^1]
+* Fix: it can't fix the issue automatically, because we see a separate mesh method as a brutal force to solve this situation, sorry.
 
 ![dpAR_Doc5_wiki_34_Validator_Checkin_TFaceCleaner](https://github.com/user-attachments/assets/1baeedcd-786d-4f32-9bc1-e4c3b64bbfb6)
 > Doc5: [T Face Cleaner](https://youtu.be/iQ1XdtrW8RA)
 
 ## ![LaminaFaceCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_laminaFaceCleaner.png) Lamina Face Cleaner
-This validator checks if the mesh topology has some lamina faces, which means it has 2 faces sharing the same edges[^1].
-* Fix: it can't fix the issue automatically, because we see a delete mesh face method as a brutal force to solve this situation, sorry[^1].
+This validator checks if the mesh topology has some lamina faces, which means it has 2 faces sharing the same edges.[^1]
+* Fix: it can't fix the issue automatically, because we see a delete mesh face method as a brutal force to solve this situation, sorry.
 > Doc5: [Lamina Face Cleaner](https://youtu.be/o3JoE8JtWUI)
 
 ## ![NonManifoldCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_nonManifoldCleaner.png) NonManifold Cleaner
@@ -78,27 +78,33 @@ It finds non-manifold meshes in the scene. That means the mesh topologies that w
 > Doc5: [NonManifold Cleaner](https://youtu.be/iycki_q4Les)
 
 ## ![NonQuadFace](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_nonQuadFace.png) Non Quad Face
-This validator 
+This validator finds triangles or polyfaces in the mesh topology that aren't quad.[^1]
+* Fix: it won't fix automatically because it depends of a human choice.
 > Doc5: [Non Quad Face](https://youtu.be/ao5kxLu7ih8)
 
 ## ![BorderGap](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_borderGap.png) Border Gap
-This validator 
+It will find holes in the polygon mesh and also the border edges.[^1]
+* Fix: it won't fix automatically because it depends of a human choice. Usually it's desired in many prop models. It also can happen for inner eyelids or inside of the mouth. So, we don't think it's something to change in the modeling, but we can advice the user about this situation.
 > Doc5: [Border Gap](https://youtu.be/nA4WZpRlDvg)
 
 ## ![RemainingVertexCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_remainingVertexCleaner.png) Remaining Vertex Cleaner
-This validator 
+This validator will check the mesh topologies to find vertex connected to only 2 edges and not in a border. It happens when we delete a couple of edges and forget to delete the vertices too.[^1]
+
+![dpAR_Doc5_wiki_35_Validator_Checkin_RemaininVertex](https://github.com/user-attachments/assets/27494430-6609-47e2-b3b5-bb82ad84e48c)
 > Doc5: [Remaining Vertex Cleaner](https://youtu.be/ghvmqFUnQIo)
 
 ## ![ColorPerVertexCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_colorPerVertexCleaner.png) ColorPerVertex clener
-This validator 
+It checks if there colorPerVertex in some mesh and remove them if exists.
+
+![dpAR_Doc5_wiki_36_Validator_Checkin_ColorPerVertex](https://github.com/user-attachments/assets/6e364fd0-0d4b-4e5e-89e0-7da7c4c90e20)
 > Doc5: [ColorPerVertex Cleaner](https://youtu.be/oLd-MC3lJ3A)
 
 ## ![UnlockNormals](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_unlockNormals.png) Unlock Normals
-This validator 
+This validator will verify and unlock if it find some mesh with locked normals. That's great to avoid some black regions on the deformed meshes during the animation.
 > Doc5: [Unlock Normals](https://youtu.be/S_2VE8wYBcM)
 
 ## ![InvertedNormals](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_invertedNormals.png) Inverted Normals
-This validator 
+It checks if there are face normals in oposite directions than others. If so, it calculates the amount of normals in one direction and another. It'll considerate the side with more normals as the main side as correct side to have the normals. Then, if we want to fix it will reverse those inverted normals.
 > Doc5: [Inverted Normals](https://youtu.be/w1P2cn5aGn0)
 
 ## ![SoftenEdges](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_softenEdges.png) Soften Edges
@@ -267,4 +273,4 @@ We can have some extra validator modules to do specific tasks for us. If you set
 If we need to run some validator modules after all the processes, here's the place to add new validators that depend on the other modules being finished to work well.
 * Folder: `dpFinishing` in the pipeline directory that contains the **dpPipelineInfo.json**
 
-[^1]: The log provides a Python command to share with modelers to easily select the issue.
+[^1]: The log gives us a Python command to easily select the issue; we can share it with modelers.
