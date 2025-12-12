@@ -1,50 +1,80 @@
-In the Validator tab, we find many modules to help us with sanitizing diagnostics and fixing issues. The concept is to identify potential problems and try to automatically solve them. Also, we can see these modules as helpers to review our rig and make sure that everything is working well as expected.
+In the Validator tab, we find many modules to help us with sanitizing diagnostics and fixing issues. The concept is to identify potential problems and try to automatically solve them. Also, we can see these modules as helpers to review our rig and make sure that everything is working well as expected. The system shows us a log window with the result and prints it in the Script Editor as well.
 
 # Checkin
 These validators are designed to verify and fix the modeling before starting the rigging.
 
 ## ![VaccineCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_vaccineCleaner.png) Vaccine Cleaner
-This validator ...
+This validator will disinfect the vaccine virus. Once you open an infected Maya file, you start getting this kind of message, and spread it to other computers when sharing the file:
+
+![dpAR_Doc5_wiki_31_Validator_Checkin_VaccineCleaner](https://github.com/user-attachments/assets/efb26bc9-8f5e-47e1-8b7f-08c4fba0c748)
+
+* Verify: if there are malicious script nodes in the scene, like:
+    - vaccine_gene
+    - breed_gene
+* Fix: delete the infected nodes.
+> [!WARNING]
+> * It won't delete these files:
+>    - `../maya/scripts/userSetup.py`
+>    - `../maya/scripts/vaccine.py`
+> * You must delete them manually, please.
+
+> Tutorial: [Cleanup Vaccine Chines](https://youtu.be/NsIxu_oJS1g)\
 > Doc5: [Vaccine Cleaner](https://youtu.be/ZgS6UF2Wxds)
 
 ## ![ImportReference](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_importReference.png) Import Referenced File
-This validator 
+A simple validator to verify if there are referenced files in the scene, and just import them if they exist.
 > Doc5: [Import Reference](https://youtu.be/7Ny1Bh5wquM)
 
 ## ![NamespaceCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_namespaceCleaner.png) Namespace Cleaner
-This validator 
+It checks if there are namespaces in the scene to remove them.
+>[!NOTE]
+> It won't delete the namespaces of the guides (including `__`) because the script needs them to load the modules correctly.
+
 > Doc5: [Namespace Cleaner](https://youtu.be/t1bo_KXpejM)
 
 ## ![UnlockInitialShadingGroup](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_unlockInitialShadingGroup.png) Unlock InitialShadingGroup
-This validator 
+An issue may happen when we get a file with a locked initialShadingGroup node. The problem is that when we try to create a new geometry, it doesn't come with an assigned shading... so it looks invisible in the viewport. Yes, it isn't advantageous to us! This validator uses these commands to check and fix the issue:
+* Verify: `maya.cmds.lockNode("initialShadingGroup", query=True, lockUnpublished=True)`
+* Fix: `maya.cmds.lockNode("initialShadingGroup", lock=False, lockUnpublished=False)`
 > Doc5: [Unlock InitialShadingGroup](https://youtu.be/FXr0GFL5vRE)
 
 ## ![ShowBPCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_showBPCleaner.png) ShowBP Cleaner
-This validator 
+It detects and removes the `ShowBP` script node from the current Maya scene. That disturbing script node opens the BlendShape window many times when we load the file.
+
+![dpAR_Doc5_wiki_32_Validator_Checkin_ShowBPCleaner](https://github.com/user-attachments/assets/1d83a593-acb6-44a5-98ea-ee6153ac9156)
 > Doc5: [ShowBP Cleaner](https://youtu.be/nqUue6fYyyk)
 
 ## ![DuplicatedName](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_duplicatedName.png) Duplicated Name
-This validator 
+It's a handy script to find non-unique name nodes in the scene. Some tools work better if we have only unique names for the nodes, so it's recommended to avoid duplicate names, please.
+* Fix: it will just add a number as a suffix to the found nodes. So, it won't do a great renaming job, sorry.
 > Doc5: [Duplicated Name](https://youtu.be/2DVKZ_Nr9wU)
 
 ## ![ParentedGeometry](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_parentedGeometry.png) Parented Geometry
-This validator 
+This validator checks if there are child meshes of another mesh. We should avoid this kind of parenting between meshes in Maya. Especially if we want to render the geometries properly, because it can bring some trouble to the rendering process.
 > Doc5: [Parented Geometry](https://youtu.be/KhnQjNcWCk0)
 
 ## ![OneVertex](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_oneVertex.png) One Vertex
-This validator 
+This validator checks the mesh topology to find a non-manifold one vertex.
+* Fix: it can't fix the issue automatically, because we see a separate mesh method as a brutal force to solve this situation, sorry[^1].
+
+![dpAR_Doc5_wiki_33_Validator_Checkin_OneVertex](https://github.com/user-attachments/assets/66c2f5a4-8e64-48cb-889b-9af753d7a630)
 > Doc5: [One Vertex](https://youtu.be/vjWD-Cr8gUA)
 
 ## ![TFaceCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_tFaceCleaner.png) T Face Cleaner
-This validator 
+It verifies if there are T-Face non-manifold edges in the meshes' topology in the scene.
+* Fix: it can't fix the issue automatically, because we see a separate mesh method as a brutal force to solve this situation, sorry[^1].
+
+![dpAR_Doc5_wiki_34_Validator_Checkin_TFaceCleaner](https://github.com/user-attachments/assets/1baeedcd-786d-4f32-9bc1-e4c3b64bbfb6)
 > Doc5: [T Face Cleaner](https://youtu.be/iQ1XdtrW8RA)
 
 ## ![LaminaFaceCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_laminaFaceCleaner.png) Lamina Face Cleaner
-This validator 
+This validator checks if the mesh topology has some lamina faces, which means it has 2 faces sharing the same edges[^1].
+* Fix: it can't fix the issue automatically, because we see a delete mesh face method as a brutal force to solve this situation, sorry[^1].
 > Doc5: [Lamina Face Cleaner](https://youtu.be/o3JoE8JtWUI)
 
 ## ![NonManifoldCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_nonManifoldCleaner.png) NonManifold Cleaner
-This validator 
+It finds non-manifold meshes in the scene. That means the mesh topologies that won't be possible to unfold as a 2D map when working on the UVs.
+* Fix: it will run the Maya cleanup tool to remove the non-manifold issues.
 > Doc5: [NonManifold Cleaner](https://youtu.be/iycki_q4Les)
 
 ## ![NonQuadFace](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_nonQuadFace.png) Non Quad Face
@@ -236,3 +266,5 @@ We can have some extra validator modules to do specific tasks for us. If you set
 # Finishing
 If we need to run some validator modules after all the processes, here's the place to add new validators that depend on the other modules being finished to work well.
 * Folder: `dpFinishing` in the pipeline directory that contains the **dpPipelineInfo.json**
+
+[^1]: The log provides a Python command to share with modelers to easily select the issue.
