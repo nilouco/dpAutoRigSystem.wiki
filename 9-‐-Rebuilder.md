@@ -20,7 +20,6 @@ In the Rebuilder tab, we can find powerful modules to recreate the rig. The conc
 ## Start
 ### ![NewSceneIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_newSceneIO.png) New Scene
 This module will create a new blank scene with the same current asset context.
-* Format: -
 ---
 ## Source
 ### ![ModelIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_modelIO.png) Model
@@ -33,8 +32,6 @@ This module won't export anything; it just runs when rebuilding the asset and ca
 * dpSoftenEdges
 * dpFreezeTransform
 * dpGeometryHistory
-
-* Format: -
 ---
 ### ![SupportNodeIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_supportNodeIO.png) Support Node
 It exports and imports an Alembic[^1] file with the meshes in these groups:
@@ -46,38 +43,51 @@ It exports and imports an Alembic[^1] file with the meshes in these groups:
 * Format: Alembic - abc
 ---
 ### ![BlendShapeIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_blendShapeIO.png) BlendShape
-This Rebuilder...
+It works with blendShape nodes and targets.
 * Format: 
+    - Alembic - abc
+    - Shape - shp
+    - JavaScript Object Notation - json
 ---
 ### ![ShaderIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_shaderIO.png) Shader
-This Rebuilder...
-* Format: 
+It exports all material shaders in the scene. It can bring some false errors when importing all the shaders if there are some of them without any assigned mesh.
+* Format: JavaScript Object Notation - json
 ---
 ## Setup
 ### ![GuideIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_guideIO.png) Guide
-This Rebuilder...
-* Format: 
+This rebuilder module is essential to recreate the dpAutoRigSystem guides. It instantiates them, parents, and sets their attribute values. It's a handy process to review and do some guide retakes if we want.
+* Format: JavaScript Object Notation - json
 ---
 ### ![RigItIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_rigItIO.png) Rig It
-This Rebuilder...
-* Format: -
+This module will just call the green RIG button in the Rigging tab to build all the integrated guides together.
 ---
 ### ![RivetIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_rivetIO.png) Rivet
-This Rebuilder...
-* Format: 
+It works with the rivet setup. The idea is be able to export their data and import them instancing the rivet module.
+* Format: JavaScript Object Notation - json
 ---
 ### ![ParentingIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_parentingIO.png) Parenting
-This Rebuilder...
-* Format: 
+It map the parenting hierarchy of nodes in the setup. It saves the information to compare when the rig is rebuilt.
+* Format: JavaScript Object Notation - json
 ---
 ## Deforming
 ### ![SkinningIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_skinningIO.png) Skinning
-This Rebuilder...
-* Format: 
+This module is designed to create a dictionary with all the skinCluster information. That includes their names, influenced objects, settings and weights.
+* Format: JavaScript Object Notation - json
 ---
 ### ![DeformationIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_deformationIO.png) Deformation
-This Rebuilder...
-* Format: 
+It works with the deformers applied in the meshes and setup of the rig. These are the Maya deformers supported at the moment:
+* Cluster
+* 
+* 
+* 
+* 
+* 
+* 
+* 
+* 
+* 
+* 
+* Format: JavaScript Object Notation - json
 ---
 ### ![ComponentTagIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_componentTagIO.png) ComponentTag
 This Rebuilder...
