@@ -157,7 +157,7 @@ This module exports and imports the offset matrix connections of the setup. If w
 * Format: JavaScript Object Notation - json
 ---
 ### ![ConnectionIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_connectionIO.png) Connection
-It checks the nodes connections in the rig setup to make sure all the connections are done when rebuilding the assets. It's better to run it after the AttributeIO module, because that module will recreate the missing attributes if needed.
+It checks the nodes' connections in the rig setup to make sure all the connections are done when rebuilding the assets. It's better to run it after the AttributeIO module, because that module will recreate the missing attributes if needed.
 * Format: JavaScript Object Notation - json
 ---
 ### ![CalibrationIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_calibrationIO.png) Calibration
@@ -169,7 +169,7 @@ It makes sure we have the same visibility status for all the nodes after rebuild
 * Format: JavaScript Object Notation - json
 ---
 ### ![ChannelIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_channelIO.png) Channel
-This modules collects, stores and rebuild the ChannelBox attribute status for all the nodes. There are the information it works on the transform attributes:
+This module collects, stores, and rebuilds the ChannelBox attribute status for all the nodes. This is the information that it works on the transform attributes:
 * Locked
 * Keyable
 * ChannelBox
