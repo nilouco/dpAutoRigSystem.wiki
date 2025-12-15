@@ -166,138 +166,162 @@ These validators are designed to verify and fix the rig setup after it's done an
 The main goal is to review the rig setup and compile it into a better animable rig, which means changing some things to have a lighter and faster rig to animate.
 
 ## ![CycleChecker](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_cycleChecker.png) Cycle checker
-* Verify: 
-* Fix: 
+* Verify: It checks if there are cycle errors in the scene.
+* Fix: Do nothing. The rigger should fix it manually.
 > Doc5: [Cycle Cheker](https://youtu.be/tJNZysAmC8E)
 
 ## ![BrokenRivets](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_brokenRivet.png) Broken Rivets
-* Verify: 
-* Fix: 
+Sometimes a rivet isn't attached to a geometry as expected because there's an issue in the mesh UVs or an error in the position calculation, since the setup depends on the follicles. When it happens, usually the rivet goes to the zero of the world after opening the scene.
+* Verify: It verifies if there are rivets with attaching issues.
+* Fix: It fixes the issue recalculating the follicle UV position.
 > Doc5: [Broken Rivets](https://youtu.be/5eV6Na5AY6Y)
 
 ## ![KeyframeCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_keyframeCleaner.png) Keyframe Cleaner
-* Verify: 
-* Fix: 
+We should avoid sending rig files to animation when they contain keyframes. That's because it will conflict with the rig and the animation keyframes in the same referenced controller attribute, and the same applies to expressions or direct connections.
+* Verify: It checks if there are animation keyframes in exposed attribute controllers.
+* Fix: It'll delete all the keyframe nodes in the scene.
 > Doc5: [Keyframe Cleaner](https://youtu.be/zQVbbnNtj3Q)
 
 ## ![NgSkinToolsCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_ngskintoolsCleaner.png) NgSkinTools Cleaner
-* Verify: 
-* Fix: 
+A great skinning tool used by riggers is the [ngSkinTools](https://www.ngskintools.com/get/). Currently, before Autodesk acquires this tool, it uses non-native nodes to layer the skinning method. That's a problem when we send the rig file to animators, and they don't have this plugin installed on their computers. The solution is to bake the skinning to the original Maya skinCluster without layers or extra external nodes.
+* Verify: It checks if there are any ngSkinTools nodes in the scene.
+* Fix: It deletes all the ngSkinTools custom nodes in the current scene.
 > Doc5: [NgSkinTools Cleaner](https://youtu.be/oj2GVtJe6iA)
 
 ## ![BrokenNetworkCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_brokenNetCleaner.png) Broken Network Cleaner
-* Verify: 
-* Fix: 
+The dpAutoRigSystem uses network nodes to set up messages, node connections, and values to organize the rig. If part of the setup is deleted or disconnected without cleanup being done, the network won't work as expected, and we consider it garbage to be collected.
+* Verify: It passes through all the setup network nodes and checks if they are correctly connected as expected.
+* Fix: It'll remove all non-conformed network nodes in the scene, which we call a broken network.
 > Doc5: [Broken Network Cleaner](https://youtu.be/Sl-9TVjxYmA)
 
 ## ![ColorSetCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_colorSetCleaner.png) ColorSet Cleaner
-* Verify: 
-* Fix: 
+We can use the Color Set Editor or some modeling commands in the Mesh Display menu to create ColorSet nodes in the scene. We see it's creating when we edit the vertices of a blendShape target live. We don't know how to use this kind of node, and why we should keep them in the rig file until now. So, we consider them as unnecessary nodes to compute in the rig setup.
+* Verify: It finds createColorSet nodes in the scene.
+* Fix: It removed the found createColorSet nodes, deleting them.
 > Doc5: [ColorSet Cleaner](https://youtu.be/dCgfiMrN0a0)
 
 ## ![HideDataGrp](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_hideDataGrp.png) Hide Data_Grp
-* Verify: 
-* Fix: 
+* Verify: It verifies if the Data_Grp transform node is visible and accessible to the animators.
+* Fix: It hides the Data_Grp to avoid some animation mistakes touching the rigging setup nodes.
 > Doc5: [Hide DataGrp](https://youtu.be/Ctf0qY_cCOc)
 
 ## ![OutlinerCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_outlinerCleaner.png) Outliner Cleaner
-* Verify: 
-* Fix: 
+This system uses hidden nodes in the outliner to set up some features for guides `[dpAR_Temp_Grp, dpAR_GuideMirror_Grp]`. After the rig is done, we won't need these nodes anymore, because they are useful for the rigging purposes only, and we can clean them up when we send the file to animation.
+* Verify: It checks if there are construction hidden dpAutoRigSystem nodes.
+* Fix: Delete the unnecessary outliner hidden nodes for animation.
 > Doc5: [Outliner Cleaner](https://youtu.be/bkgzLSU6GLM)
 
 ## ![SideCalibration](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_sideCalibration.png) Side Calibration
-* Verify: 
-* Fix: 
+Usually, we calibrate the controller's values in our rig for one side. We have tools to apply these same calibrations to the opposite side, but sometimes we forget to call them. This script will help us to do this.
+* Verify: It checks if the calibration value isn't the same as the default value. If so, it'll check if one side is different from the other side.
+* Fix: If one side calibration value is the default value, the script will consider the changed value as the calibrated then copy it to the default value side. If the two sides aren't default values, we defined that the left side will be used to copy to the right side.
 > Doc5: [Side Calibration](https://youtu.be/EeYf61s6sWg)
 
 ## ![BlendShapeTargetCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_targetCleaner.png) BlendShape Target Cleaner
-* Verify: 
-* Fix: 
+After finishing the rigging, all the non-deformed blendShape target meshes can be deleted without breaking the rig setup. This script analyzes whether we can do this to have a lighter file.
+* Verify: It checks if there are any non-deformed blendShape target meshes.
+* Fix: It deletes the unnecessary non-deformed blendShape target meshes.
 > Doc5: [BlendShape Target Cleaner](https://youtu.be/5Y8Y4jz5nDY)
 
 ## ![UnknownNodesCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_unknownNodesCleaner.png) Unknown Nodes Cleaner
-* Verify: 
-* Fix: 
+* Verify: It checks if there are unknown nodes in the scene. Usually, they are from non-installed plugins.
+* Fix: It removes the unknown nodes. It's the same as Maya's menu File/Optimize Scene Size options.
 > Doc5: [Unknown Nodes Cleaner](https://youtu.be/jhv2CobsLuI)
 
 ## ![UnusedNodeCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_unusedNodeCleaner.png) Unused Node Cleaner
-* Verify: 
-* Fix: 
+* Verify: It finds shader materials that aren't applied to any geometry.
+* Fix: It deletes the unused shader nodes.
 > Doc5: [Unused Node Cleaner](https://youtu.be/TWY0vGYF32I)
 
 ## ![Prune Skin Weights](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_pruneSkinWeights.png) Prune Skin Weights
-* Verify: 
-* Fix: 
+* Verify: This script checks if there are any skinCluster weights with very small influence values to be considered unnecessary to the deformation.
+* Fix: Remove the unnecessary skin weights. It does the same as Maya's menu Skin/Prune Small Weights, with the tolerance value of 0.0005.
 > Doc5: [Prune Skin Weights](https://youtu.be/SoGoPPKPxG4)
 
 ## ![UnusedSkinCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_unusedSkinCleaner.png) Unused Skin Cleaner
-* Verify: 
-* Fix: 
+* Verify: It finds if there are joints in the skinCluster node influence list, but without any weight.
+* Fix: It removes the unused skinned joints without weights.
+> [!NOTE]
+> It's better to run this script after the Prune Skin Weights, so it'll be more effective.
+
 > Doc5: [Unused Skin Cleaner](https://youtu.be/2W-tc0XQMkg)
 
 ## ![EnvelopeChecker](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_envelopeChecker.png) Envelope Checker
-* Verify: 
-* Fix: 
+* Verify: It verifies if there are any deformer's disconnected envelope attributes not set to 1 (active). Maybe we forgot to reset to 1 value.
+* Fix: It set the envelope attribute to 1 for all deformers in the scene.
 > Doc5: [Envelope Checker](https://youtu.be/UdHJsqHsjic)
 
 ## ![ScalableDeformerChecker](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_scalableDeformerChecker.png) Scalable Deformer Checker
-* Verify: 
-* Fix: 
+A scalable rig should work well if all the nodes that are scalable dependent are correctly set up. Some deformers, like DeltaMush or SkinCluster, using dual quaternions will need our attention on this configuration.
+* Verify: It finds deformers without the proper scalable setup in the rig.
+* Fix: It connects the Option_Ctrl scale output to the nodes that have scalable dependence.
 > Doc5: [Scalable Deformer Checker](https://youtu.be/4Ph23u2uPZQ)
 
 ## ![WIPCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_WIPCleaner.png) WIP Cleaner
-* Verify: 
-* Fix: 
+* Verify: It checks if the WIP_Grp has some nodes in there.
+* Fix: It deletes all the nodes inside the WIP_Grp transform.
 > Doc5: [WIP Cleaner](https://youtu.be/Ns6khHxwLYs)
 
 ## ![ExitEditMode](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_exitEditMode.png) Exit Edit Mode
-* Verify: 
-* Fix: 
+In the rigging process, we can activate the Edit Mode for some corrective controllers, and it'll be useful to calibrate their behavior. When we finish the rigging, we can set zero to those attributes, but sometimes we forget to do this as well. This script will help us fix this and prepare the rig to work well in the animation.
+* Verify: It checks if there are some Edit Mode attributes set as 1 (active).
+* Fix: It set the Edit Mode attributes to zero (disable)
 > Doc5: [Exit Edit Mode](https://youtu.be/7fl5CSQfpVg)
 
 ## ![HideCorrectives](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_hideCorrectives.png) Hide Correctives
-* Verify: 
-* Fix: 
+The Option_Ctrl has an attribute named correctiveDisplay if there are any modules that have correctives. Usually, these corrective controllers are used only during the rigging processes because they are useful to change or calibrate the corrections for the joints. These corrective controllers aren't designed to be animated, so we expect to hide them after the rigging is done.
+* Verify: It checks if the Option_Ctrl correctiveDisplay attribute is active and visible.
+* Fix: It set the Option_Ctrl correctiveDisplay attribute to zero and hid it from the ChannelBox.
 > Doc5: [Hide Correctives](https://youtu.be/ODx3mqdGygA)
 
 ## ![ControllerTag](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_controllerTag.png) Controller Tag
-* Verify: 
-* Fix: 
+Using the controllerTag is useful during the animation to make the rig faster, but it isn't good to apply during the rigging process, because it can cause some caching issues. So, we prefer to add them just when the rigging is done using this checkout validator.
+* Verify: It verifies if there are controllers without the componentTag.
+* Fix: Add the componentTag to the controllers.
 > Doc5: [Controller Tag](https://youtu.be/QpMw5P_fwgE)
 
 ## ![ControlsHierarchy](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_controlsHierarchy.png) Controls Hierarchy
-* Verify: 
-* Fix: 
+We should avoid changing the controller's hierarchy of referenced rig files in the animation scenes, because it can break some done animations.
+* Verify: It checks if the hierarchy of controllers was changed from the latest published rig file.
+* Fix: Do nothing, it just lets us know about a possible animation issue.
 > Doc5: [Controls Hierarchy](https://youtu.be/IyfVGciEFF4)
 
 ## ![DisplayLayers](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_displayLyr.png) Display Layers
-* Verify: 
-* Fix: 
+Usually, we add 2 display layers in the rig `[Ctrl_Lyr, Geo_Lyr]`.
+* Verify: It verifies if there are the 2 default display layers in the scene and if all controllers and meshes are included in those layers as well.
+* Fix: It set the display layers properly for all controllers and geometries in the scene.
 > Doc5: [Display Layers](https://youtu.be/Mhnh9GxE9HM)
 
 ## ![ResetPose](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_resetPose.png) Reset Pose
-* Verify: 
-* Fix: 
+* Verify: It checks if there are any attributes with no default values and if the controllers' transformations aren't at the initial state.
+* Fix: It reset the entire rig pose and attribute values to the default.
 > Doc5: [Reset Pose](https://youtu.be/_ELUsGTf7Zs)
 
 ## ![JointEndCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_jointEndCleaner.png) Joint End Cleaner
-* Verify: 
-* Fix: 
+The system uses joints at the end of the chain for visualization purposes (_JEnd). They are handy to see the last chained joint rotation. After the rig is done, we don't need those joints anymore.
+* Verify: It finds any joints at the end of the chain without any setup connections or not part of any skinCluster deformation influence.
+* Fix: It deletes the unnecessary end joints (_JEnd).
 > Doc5: [Joint End Cleaner](https://youtu.be/jrKyTe9LENo)
 
 ## ![TweakNodeCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_tweakNodeCleaner.png) Tweak Node Cleaner
-* Verify: 
-* Fix: 
+After the rig is done, we don't need the tweak nodes anymore. Also, we can create rigs without using tweak nodes.
+* Verify: This validator checks if there are any tweak nodes in the scene.
+* Fix: It'll delete the unnecessary and keep the edited tweak nodes in the scene.
 > Doc5: [Tweak Node Cleaner](https://youtu.be/iNhh7-D2Sy4)
 
 ## ![RemapValue to SetRange](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_remapValueToSetRange.png) RemapValue to SetRange
-* Verify: 
-* Fix: 
+During the rigging process, we use remapValue nodes because they are more flexible to edit or configure setups. However, their calculus is more expensive than using setRange nodes for simple value changing. So, it's preferable to use setRanges to have lighter and faster rigs during the animation. We do this node change when publishing the rig.
+* Verify: It checks if any remapValue nodes can be changed to setRange without losing any behavior.
+* Fix: Replace remapValue to setRange nodes when possible.
 > Doc5: [RemapValue to SetRange](https://youtu.be/P-xjTqRHuDk)
 
 ## ![HideAllJoints](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_hideAllJoints.png) Hide All Joints
-* Verify: 
-* Fix: 
+Joint visualization in the viewport is just necessary during the rigging process. Then, we can hide them when delivering the rig to animation.
+* Verify: It verifies if there are any visible joints in the scene.
+* Fix: It hides all joints using the Joint Display tool automatically.
+>[!NOTE]
+> If we want to go back to the original joint display status, we can easily use the [Joint Display](https://github.com/nilouco/dpAutoRigSystem/wiki/6-%E2%80%90-Tools#-joint-display) for it.
+
 > Doc5: [Hide All Joints](https://youtu.be/BLgrK1rAC9Q)
 
 ## ![PassthroughAttributes](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_passthroughAttributes.png) Passthrough Attributes
