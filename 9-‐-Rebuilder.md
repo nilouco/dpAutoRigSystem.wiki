@@ -19,21 +19,31 @@ In the Rebuilder tab, we can find powerful modules to recreate the rig. The conc
 
 ## Start
 ### ![NewSceneIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_newSceneIO.png) New Scene
-This Rebuilder...
+This module will create a new blank scene with the same current asset context.
 * Format: -
 ---
 ## Source
 ### ![ModelIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_modelIO.png) Model
-This Rebuilder...
+It exports and imports an Alembic[^1] file with the model meshes used in the rig.
 * Format: Alembic - abc
 ---
 ### ![CheckinIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_checkinIO.png) Checkin
-This Rebuilder...
+This module won't export anything; it just runs when rebuilding the asset and calls these checkin validators:
+* dpUnlockNormals
+* dpSoftenEdges
+* dpFreezeTransform
+* dpGeometryHistory
+
 * Format: -
 ---
 ### ![SupportNodeIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_supportNodeIO.png) Support Node
-This Rebuilder...
-* Format: 
+It exports and imports an Alembic[^1] file with the meshes in these groups:
+* Support_Grp
+* BlendShapes_Grp
+* WIP_Grp
+* FX_Grp
+
+* Format: Alembic - abc
 ---
 ### ![BlendShapeIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_blendShapeIO.png) BlendShape
 This Rebuilder...
@@ -133,3 +143,4 @@ This Rebuilder...
 > [!CAUTION]
 > ![xDelete](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_xDelete.png) We can delete the exported data by clicking on this icon. But pay attention, because it isn't undoable.
 
+[^1]: [Alembic](https://www.alembic.io/)
