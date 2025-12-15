@@ -325,28 +325,37 @@ Joint visualization in the viewport is just necessary during the rigging process
 > Doc5: [Hide All Joints](https://youtu.be/BLgrK1rAC9Q)
 
 ## ![PassthroughAttributes](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_passthroughAttributes.png) Passthrough Attributes
-* Verify: 
-* Fix: 
+* Verify: It identifies if there are connected attributes that don't change their values when passing their connections through nodes.
+* Fix: It simplifies the node attribute connections.
+>[!CAUTION]
+> It isn't undoable and breaks the rigging maintenance using the dpAutoRigSystem. We recommend saving a wip rig file before using this validator, or just let the Publisher call it for us.
+
 > Doc5: [Passthrough Attributes](https://youtu.be/8qKZ65nwKyI)
 
 ## ![ProxyCreator](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_proxyCreator.png) Proxy Creator
-* Verify: 
-* Fix: 
+It's a very nice tool to automatically create proxy geometries in the rig. It finds skinned meshes and extracts from them the joint face regions to transform them without deformation. It makes a much faster rig to improve the animation layout speed. There's a proxy attribute in the Option_Ctrl to see it when it's done.
+* Verify: It verifies if there are proxies in the setup.
+* Fix: It creates the proxies for the rigged meshes.
+
+![dpAR_Doc5_wiki_38_Validator_Checkout_ProxyCreator](https://github.com/user-attachments/assets/6f3b3a78-fa94-4093-9627-8690a9ea988d)
+
 > Doc5: [Proxy Creator](https://youtu.be/erYFqMvjSWY)
 
 ## ![EmptyTransformCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_emptyTransformCleaner.png) Empty Transform Cleaner
-* Verify: 
-* Fix: 
+* Verify: It finds not used empty transforms in the rig.
+* Fix: It deletes the unnecessary empty transform groups in the rig.
 > Doc5: [Empty Transform Cleaner](https://youtu.be/WDWmPG8xQAk)
 
 ## ![BindPoseCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_bindPoseCleaner.png) BindPose Cleaner
-* Verify: 
-* Fix: 
+There are some issues with multiple dagPose nodes in the rigs when they are exported to some game engines. To solve this problem, we bind the whole rig setup to only one dagPose node.
+* Verify: It checks if there is more than one dagPose node.
+* Fix: It deletes all the current dagPose nodes and creates just one instead.
 > Doc5: [BindPose Cleaner](https://youtu.be/ZgN_VCKhO5k)
 
 ## ![Cleanup](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_cleanup.png) Cleanup
-* Verify: 
-* Fix: 
+This is the last checkout validator to run when publishing a rig. It's designed to clean the rig. Currently, it just deletes the marked nodes with `dpDeleteIt` attributes.
+* Verify: if there are any nodes with the `dpDeleteIt` attributes and if their values are 1 (on).
+* Fix: it deletes the nodes with the active `dpDeleteIt`attributes.
 > Doc5: [Cleanup](https://youtu.be/r2rjfbceHuU)
 
 ---
@@ -360,5 +369,7 @@ We can have some extra validator modules to do specific tasks for us. If you set
 # Finishing
 If we need to run some validator modules after all the processes, here's the place to add new validators that depend on the other modules being finished to work well.
 * Folder: `dpFinishing` in the pipeline directory that contains the **dpPipelineInfo.json**
+
+---
 
 [^1]: The log gives us a Python command to easily select the issue; we can share it with modelers.
