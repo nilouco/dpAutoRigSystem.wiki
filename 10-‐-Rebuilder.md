@@ -2,6 +2,9 @@ In the Rebuilder tab, we can find powerful modules to recreate the rig. The conc
 
 ![dpAR_Doc5_wiki_06_Rebuilder_Tab](https://github.com/user-attachments/assets/9e096fd7-1124-4aa9-b361-4f59fb023568)
 
+* UI:
+    - Split Data: button to call the export action for all the selected modules sequentially.
+    - Rebuild: button to call the import action for all the selected modules sequentially.
 # Asset
 * First, we need to define the asset in our pipeline. When we load the asset correctly, the script will fill the Asset text field with the asset name.
 * The system will use a `dpData` subfolder in the same Maya scene file directory.
@@ -112,7 +115,7 @@ This module verifies if all nodes have the same name and hierarchy as the export
 It will check if there are any transformations that we need to apply to the transforms when rebuilding a rig setup.
 * Format: JavaScript Object Notation - json
 ---
-### ![ControlShapeIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_controlShapeIO.png) Control Shape
+### ![ControlShapeIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_controlShapeIO.png) Controller Shape
 This module will grab all the controller shapes and store them in an exported scene. This scene will be referenced when importing the shapes.
 * Format: Maya ASCII - ma
 ---
