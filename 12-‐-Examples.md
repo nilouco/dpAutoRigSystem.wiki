@@ -5,7 +5,7 @@ Here we have some modeling files to use in these examples:
 ![dpAR_Doc5_wiki_43_Example_Laptop_RiggingPreview](https://github.com/user-attachments/assets/6503167f-c478-49c6-ac6b-1835038029b9)
 > Doc5: [Example - Laptop](https://youtu.be/DKpHFApbB6g)
 
-# Prop - Truck
+# Vehicle - Truck
 ![dpAR_Doc5_wiki_44_Example_Truck_RiggingPreview](https://github.com/user-attachments/assets/3861b0d0-456c-4410-9a0e-3e455f4726e7)
 > Doc5: [Example - Truck](https://youtu.be/gxB6IOo18Tk)
 
