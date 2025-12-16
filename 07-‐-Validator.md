@@ -280,7 +280,7 @@ Using the controllerTag is useful during the animation to make the rig faster, b
 * Fix: Add the componentTag to the controllers.
 > Doc5: [Controller Tag](https://youtu.be/QpMw5P_fwgE)
 
-## ![ControlsHierarchy](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_controlsHierarchy.png) Controls Hierarchy
+## ![ControlsHierarchy](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_controlsHierarchy.png) Controllers Hierarchy
 We should avoid changing the controller's hierarchy of referenced rig files in the animation scenes, because it can break some done animations.
 * Verify: It checks if the hierarchy of controllers was changed from the latest published rig file.
 * Fix: Do nothing, it just lets us know about a possible animation issue.
