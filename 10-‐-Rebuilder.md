@@ -22,7 +22,7 @@ In the Rebuilder tab, we can find powerful modules to recreate the rig. The conc
 
 ## Start
 ### ![NewSceneIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_newSceneIO.png) New Scene
-This module will create a new blank scene with the same current asset context.
+* This module will create a new blank scene with the same current asset context.
 ---
 ## Source
 ### ![ModelIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_modelIO.png) Model
@@ -61,7 +61,7 @@ This rebuilder module is essential to recreate the dpAutoRigSystem guides. It in
 * Format: JavaScript Object Notation - json
 ---
 ### ![RigItIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_rigItIO.png) Rig It
-This module will just call the green RIG button in the Rigging tab to build all the integrated guides together.
+* This module will just call the green RIG button in the Rigging tab to build all the integrated guides together.
 ---
 ### ![RivetIO](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_rivetIO.png) Rivet
 It works with the rivet setup. The idea is to be able to export their data and import it instancing the rivet module.
