@@ -112,7 +112,7 @@ Non-manifold means the mesh topologies that won't be possible to unfold as a 2D 
 ![dpAR_Doc5_wiki_35_Validator_Checkin_RemaininVertex](https://github.com/user-attachments/assets/27494430-6609-47e2-b3b5-bb82ad84e48c)
 > Doc5: [Remaining Vertex Cleaner](https://youtu.be/ghvmqFUnQIo)
 
-## ![ColorPerVertexCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_colorPerVertexCleaner.png) ColorPerVertex clener
+## ![ColorPerVertexCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_colorPerVertexCleaner.png) ColorPerVertex cleaner
 * Verify: It checks if there colorPerVertex in some mesh in the scene.
 * Fix: It removes all found colorPerVertex nodes.
 
