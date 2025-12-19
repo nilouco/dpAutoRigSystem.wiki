@@ -61,6 +61,18 @@ This tool has 2 functionalities: give us predefined target node naming and conne
 ![dpAR_Doc5_wiki_13_Tool_FacialConnection](https://github.com/user-attachments/assets/01bbdd21-50f9-42ea-9e6b-80849423a63d)
 > Doc5: [Facial Connection](https://youtu.be/cub8nC-thfQ)
 
+## ![FingerHandPose](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_fingerHandPose.png) Finger Hand Pose
+This tool will automatically create some hand poses for the biped fingers.\
+These are the pose attributes in the `Arm_Wrist_ToParent_Ctrl`:
+* Curl
+* Side
+* Spread
+* Scratch
+* Relax
+
+![dpAR_Doc5_wiki_46_Tool_FingerHandPose](https://github.com/user-attachments/assets/7686b744-45bc-4a1d-8101-b616f7ce3c6d)
+> Doc5: [Finger Hand Pose](https://youtu.be/9NXwJuFkFSE)
+
 ## ![HeadDeformer](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_headDeformer.png) Head Deformer
 This tool will automatically create some deformers and controllers that we usually use in a cartoon head rig. We can also use it for props rigs, like plants, rocks, objects in general, because we can easily have good deformations in our animation.
 
