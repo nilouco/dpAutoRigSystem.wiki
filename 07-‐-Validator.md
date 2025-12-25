@@ -64,6 +64,11 @@ Some tools work better if we have only unique names for the nodes, so it's recom
 * Fix: It will just add a number as a suffix to the found nodes. So, it won't do a great renaming job, sorry.
 > Doc5: [Duplicated Name](https://youtu.be/2DVKZ_Nr9wU)
 
+## ![IntermediateObject](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_intermediateObject.png) Intermediate Object
+* Verify: This validator verifies if there are intermediateObject meshes in the scene.
+* Fix: It reveals the intermediateObject meshes setting this attribute to off.
+> Doc5: [Intermediate Object](https://youtu.be/IMmX-BMfPhw)
+
 ## ![ParentedGeometry](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_parentedGeometry.png) Parented Geometry
 We should avoid geometry parenting between meshes in Maya. Especially if we want to render the geometries properly, because it can bring some trouble to the rendering process.
 * Verify: It checks if there are child meshes of another mesh.
