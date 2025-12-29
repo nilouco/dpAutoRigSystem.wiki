@@ -205,10 +205,21 @@ We can use the Color Set Editor or some modeling commands in the Mesh Display me
 * Fix: It removed the found createColorSet nodes, deleting them.
 > Doc5: [ColorSet Cleaner](https://youtu.be/dCgfiMrN0a0)
 
+## ![DataSetCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_dataSetCleaner.png) Data_Grp Set Cleaner
+Sometimes we duplicate the main mesh and use a copy to create blendShapes, for example, and we forget to clean it up. If the original mesh has a set assigned to it, the duplicated mesh will be assigned to the same set too. So, this checkout validator will remove the set connections for every node in the Data_Grp.
+* Verify: It checks if there are connected sets to any node in Data_Grp.
+* Fix: It removes the set connections on nodes in Data_Grp.
+> Doc5: [Data Set Cleaner](https://youtu.be/PErWYHClJk4)
+
 ## ![HideDataGrp](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_hideDataGrp.png) Hide Data_Grp
 * Verify: It verifies if the Data_Grp transform node is visible and accessible to the animators.
 * Fix: It hides the Data_Grp to avoid some animation mistakes touching the rigging setup nodes.
 > Doc5: [Hide DataGrp](https://youtu.be/Ctf0qY_cCOc)
+
+## ![NodeEditorInfoCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_nodeEditorInfoCleaner.png) Node Editor Info Cleaner
+* Verify: It checks if there are any `nodeGraphEditorInfo` nodes in the scene.
+* Fix: It deletes all `nodeGraphEditorInfo` nodes because they aren't useful to be stored during the animation.
+> Doc5: [Node Editor Info Cleaner](https://youtu.be/GGuDCY7GoHw)
 
 ## ![OutlinerCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_outlinerCleaner.png) Outliner Cleaner
 This system uses hidden nodes in the outliner to set up some features for guides `[dpAR_Temp_Grp, dpAR_GuideMirror_Grp]`. After the rig is done, we won't need these nodes anymore, because they are useful for the rigging purposes only, and we can clean them up when we send the file to animation.
@@ -251,8 +262,14 @@ After finishing the rigging, all the non-deformed blendShape target meshes can b
 
 > Doc5: [Unused Skin Cleaner](https://youtu.be/2W-tc0XQMkg)
 
+## ![UnusedDeformerCleaner](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_unusedDeformerCleaner.png) Unused Deformer Cleaner
+It does the same task as the _Optimize Scene Size_ (Deformers) command.
+* Verify: It checks if there are any unused deformer nodes in the scene.
+* Fix: It deletes the unused deformer nodes and also the not useful _Orig_ meshes.
+> Doc5: [Unused Deformer Cleaner](https://youtu.be/HVahbjePYrI)
+
 ## ![EnvelopeChecker](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_envelopeChecker.png) Envelope Checker
-* Verify: It verifies if there are any deformer's disconnected envelope attributes not set to 1 (active). Maybe we forgot to reset to 1 value.
+* Verify: It verifies if there are any deformer's disconnected envelope attributes not set to 1 (active). We may have forgotten to reset the value to 1.
 * Fix: It set the envelope attribute to 1 for all deformers in the scene.
 > Doc5: [Envelope Checker](https://youtu.be/UdHJsqHsjic)
 
