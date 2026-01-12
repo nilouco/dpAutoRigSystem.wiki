@@ -298,8 +298,8 @@ The Option_Ctrl has an attribute named correctiveDisplay if there are any module
 
 ## ![ControllerTag](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_controllerTag.png) Controller Tag
 Using the controllerTag is useful during the animation to make the rig faster, but it isn't good to apply during the rigging process, because it can cause some caching issues. So, we prefer to add them just when the rigging is done using this checkout validator.
-* Verify: It verifies if there are controllers without the componentTag.
-* Fix: Add the componentTag to the controllers.
+* Verify: It verifies if there are controllers without the controllerTag.
+* Fix: Add the controllerTag to the controllers.
 > Doc5: [Controller Tag](https://youtu.be/QpMw5P_fwgE)
 
 ## ![ControlsHierarchy](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_controlsHierarchy.png) Controllers Hierarchy
