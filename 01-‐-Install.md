@@ -1,5 +1,17 @@
-1. Download the lastest [release](https://github.com/nilouco/dpAutoRigSystem/releases) or [commit](https://github.com/nilouco/dpAutoRigSystem/archive/refs/heads/master.zip).
-2. Copy the `dpAutoRigSystem` folder to your **maya/scripts** directory, or another MAYA_PATH, for example:
+Download the lastest [release](https://github.com/nilouco/dpAutoRigSystem/releases) or [commit](https://github.com/nilouco/dpAutoRigSystem/archive/refs/heads/master.zip).
+
+***
+
+### Method 1: Drag and drop (recommended)
+1. Extract the downloaded file in the Downloads folder, drag and drop the `maya_installer.py` file into the Maya viewport:
+
+![dpAR](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/install/install.gif) 
+
+
+***
+
+### Method 2: Manually
+1. Copy the `dpAutoRigSystem` folder to your **maya/scripts** directory, or another MAYA_PATH, for example:
     * Windows
         - C:/Users/yourUserName/Documents/maya/scripts
         - C:/Program Files/Autodesk/Maya2011/Python/Lib/site-packages/dpAutoRigSystem
@@ -7,20 +19,21 @@
         - /Users/yourUserName/Library/Preferences/Autodesk/maya/scripts/
     * Linux
         - /home/yourUserName/maya/scripts
-3. Run this code as Python in Maya Script Editor:
+2. Run this code as Python in Maya Script Editor:
 ``` python
 import dpAutoRigSystem
-from dpAutoRigSystem import dpAutoRig
-autoRig = dpAutoRig.Start()
-autoRig.ui()
+from dpAutoRigSystem.core import main
+ar = main.Start()
+ar.ui()
 ```
+> * This code is stored in the `shelf_button.txt` file in the install folder.
 
 > [!IMPORTANT]
 > * Your Maya _version_ and _yourUserName_ must be edited.
 
 > [!TIP]
 > * You can select the code, drag and drop it from the Script Editor into your shelf as a Python button.
-> * Usually, we set this image as our shelf button, grabbing it from the `Icons` folder: ![dpAR](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_AR.png) 
+> * Usually, we set this image as our shelf button, grabbing it from the `icons` folder: ![dpAR](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/ar.png) 
 
 Videos:\
 **How to Download, Install, and Update the dpAutoRigSystem**
