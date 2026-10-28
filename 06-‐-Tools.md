@@ -61,8 +61,14 @@ This tool has 2 functionalities: give us predefined target node naming and conne
     - Recreate targets: this function will try to extract all the target meshes from a blendShape node connected to the old recept. We should select the old recept mesh and the new mesh to apply it correctly.
     - Blend Shapes - Animation: connect the Head facial controllers' attributes to the blendShape node targets.
     - Facial Joints - Gaming: connect the Head facial controllers' attributes to the tweaker joint setups.
+    - Calibrate Facial Joints: open a UI to calibrate the connected facial joints.
 
-![dpAR_Doc5_wiki_13_Tool_FacialConnection](https://github.com/user-attachments/assets/9e20d7a2-53a8-47b0-94b6-3619e4b02f56)
+![dpAR_Doc5_wiki_13_Tool_FacialConnection](https://github.com/user-attachments/assets/26d5dc59-cfe2-4c8d-ac07-0a2626545851)
+
+The calibrate facial joints UI helps us to find the values for the transformations related to the facial controller attributes.
+
+![dpAR_Doc5_wiki_13_Tool_CalibrateFacialJoints](https://github.com/user-attachments/assets/561c12f6-3825-49c8-847b-f6e3c9d8d549)
+
 > Doc5: [Facial Connection](https://youtu.be/cub8nC-thfQ)
 
 ## ![FingerHandPose](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/finger_hand_pose.png) Finger Hand Pose
