@@ -1,6 +1,6 @@
 In the Tools tab, we can find useful tools to help the rigging process.
 
-## ![CopyPasteAttr](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_copyPasteAttr.png) Copy Paste Attribute
+## ![CopyPasteAttr](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/copy_paste_attr.png) Copy Paste Attribute
 It lets us easily transfer attribute values from the source item (the first selected node) to the destination items (the second and beyond selected nodes).
 * UI:
     - Copy Attributes: it'll grab the selected channel box attributes, or all displayed attributes if no attribute is currently selected. It stores the values in the memory.
@@ -10,7 +10,7 @@ It lets us easily transfer attribute values from the source item (the first sele
 ![dpAR_Doc5_wiki_04_Tool_CopyPasteAttr](https://github.com/user-attachments/assets/30adeabc-4e81-4da0-a665-d89601e05c6e)
 > Doc5: [Copy Paste Attributes](https://youtu.be/M8Md1ra4H7U)
 
-## ![CorrectionManager](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_correctionManager.png) Correction Manager
+## ![CorrectionManager](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/correction_manager.png) Correction Manager
 It's a powerful tool to read poses to activate correctives. The idea is to get the input values from angles or distances and calculate the intensity of the output value that will be used as a corrective driver. We can use it to drive joints, blendShapes, or whatever we want. The concept is that we have a network node storing all linked nodes' connection info and their values, and we use the UI to help us set these values and behaviors.
 * UI:
     - Create: a button to add a new network node in the scene to read the integration between the 2 selected nodes and the given name.
@@ -32,7 +32,7 @@ It's a powerful tool to read poses to activate correctives. The idea is to get t
 ![dpAR_Doc5_wiki_05_Tool_CorrectionManager](https://github.com/user-attachments/assets/c9be881c-5c91-4d4f-9a1b-7cb846bc089f)
 > Doc5: [Correction Manager](https://youtu.be/aRJgMpda320)
 
-## ![CustomAttributes](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_customAttr.png) Custom Attributes
+## ![CustomAttributes](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/custom_attr.png) Custom Attributes
 The script uses predefined attributes to perform specific tasks during rig creation, validation, publishing, or rebuilding. Usually, the script uses attributes with names starting with `dp`. This tool has a UI to access these attributes.
 * UI:
     - Filter text field.
@@ -47,7 +47,7 @@ The script uses predefined attributes to perform specific tasks during rig creat
 ![dpAR_Doc5_wiki_12_Tool_CustomAttr](https://github.com/user-attachments/assets/3d750628-3376-40bf-9ab4-83de152cf80c)
 > Doc5: [Custom Attributes](https://youtu.be/0zitJYDeKsE)
 
-## ![FacialConnection](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_facialConnection.png) Facial Connection
+## ![FacialConnection](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/facial_connection.png) Facial Connection
 This tool has 2 functionalities: give us predefined target node naming and connect the facial controllers to the blendShape node or the facial joints.
 * UI:
     - Create default targets: make a copy of the selected node mesh and rename the duplicated nodes correctly. Those exact names will be used to connect the facial controllers. On the right side (R_), we can use the Target Mirror tool to create after sculpting the left side targets, or the Maya Shape Editor. Here are the predefined and expected names for a mesh of Body, for example:
@@ -55,13 +55,17 @@ This tool has 2 functionalities: give us predefined target node naming and conne
 `['Body_Base_Tgt', 'Body_Recept_Tgt', 'Body_Tweaks_Tgt', 'Body_Facial_Tgt_Grp', 'Body_L_BrowUp_Tgt', 'Body_L_BrowDown_Tgt', 'Body_L_BrowSad_Tgt', 'Body_L_BrowFrown_Tgt', 'Body_L_EyelidsClose_Tgt', 'Body_L_EyelidsOpen_Tgt', 'Body_L_LipsSide_Tgt', 'Body_L_MouthSmile_Tgt', 'Body_L_MouthSad_Tgt', 'Body_L_MouthWide_Tgt', 'Body_L_MouthNarrow_Tgt', 'Body_L_Sneer_Tgt', 'Body_L_Grimace_Tgt', 'Body_L_Puff_Tgt', 'Body_Pucker_Tgt', 'Body_LipsUp_Tgt', 'Body_LipsDown_Tgt', 'Body_LipsFront_Tgt', 'Body_LipsBack_Tgt', 'Body_UpperLipFront_Tgt', 'Body_UpperLipBack_Tgt', 'Body_LowerLipFront_Tgt', 'Body_LowerLipBack_Tgt', 'Body_SoftSmile_Tgt', 'Body_BigSmile_Tgt', 'Body_AAA_Tgt', 'Body_OOO_Tgt', 'Body_UUU_Tgt', 'Body_FFF_Tgt', 'Body_MMM_Tgt']`
 
 *
+    - Create BlendShape Node: it'll create a blendShape node with all the new mesh targets connected to it.
+    - Add combination targets: it'll include the basic combination targets already plugged into the created blendShape node.
+    - Tweak target only: it creates just the tweak target connected to the new blendShape node.
+    - Recreate targets: this function will try to extract all the target meshes from a blendShape node connected to the old recept. We should select the old recept mesh and the new mesh to apply it correctly.
     - Blend Shapes - Animation: connect the Head facial controllers' attributes to the blendShape node targets.
     - Facial Joints - Gaming: connect the Head facial controllers' attributes to the tweaker joint setups.
 
-![dpAR_Doc5_wiki_13_Tool_FacialConnection](https://github.com/user-attachments/assets/01bbdd21-50f9-42ea-9e6b-80849423a63d)
+![dpAR_Doc5_wiki_13_Tool_FacialConnection](https://github.com/user-attachments/assets/9e20d7a2-53a8-47b0-94b6-3619e4b02f56)
 > Doc5: [Facial Connection](https://youtu.be/cub8nC-thfQ)
 
-## ![FingerHandPose](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_fingerHandPose.png) Finger Hand Pose
+## ![FingerHandPose](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/finger_hand_pose.png) Finger Hand Pose
 This tool will automatically create some hand poses for the biped fingers.\
 These are the pose attributes in the `Arm_Wrist_ToParent_Ctrl`:
 * Curl
@@ -73,7 +77,7 @@ These are the pose attributes in the `Arm_Wrist_ToParent_Ctrl`:
 ![dpAR_Doc5_wiki_46_Tool_FingerHandPose](https://github.com/user-attachments/assets/7686b744-45bc-4a1d-8101-b616f7ce3c6d)
 > Doc5: [Finger Hand Pose](https://youtu.be/9NXwJuFkFSE)
 
-## ![HeadDeformer](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_headDeformer.png) Head Deformer
+## ![HeadDeformer](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/head_deformer.png) Head Deformer
 This tool will automatically create some deformers and controllers that we usually use in a cartoon head rig. We can also use it for props rigs, like plants, rocks, objects in general, because we can easily have good deformations in our animation.
 
 It will create the following linear deformers, in this order, influencing a lattice (FFD) assigned to the selected meshes, or CVs:
@@ -92,12 +96,12 @@ After creating the setup, we need to parent the `HeadDeformer_Main_Ctrl_Grp` to 
 ![dpAR_Doc5_wiki_14_Tool_HeadDeformer](https://github.com/user-attachments/assets/0f202e10-df6b-46bc-b983-5a65e051cfd8)
 > Doc5: [Head Deformer](https://youtu.be/KOwU7GEctlE)
 
-## ![Isolate](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_isolate.png) Isolate
+## ![Isolate](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/isolate.png) Isolate
 It's a simple tool for creating a rotation isolating setup for the selected transform node. It works by getting the rotation from the transform's grandfather and connecting the added isolate attribute to it. It's handy for hair or tail setup, for example.
 
 > Doc5: [Isolate](https://youtu.be/qOVdYngEwcA)
 
-## ![JointDisplay](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_jointDisplay.png) Joint Display
+## ![JointDisplay](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/joint_display.png) Joint Display
 This tool has a window with multiple choices for joint draw display, respectively [Bone, Multi-Child as box, None, Joint].
 * UI:
     - Filter name text field.
@@ -111,15 +115,15 @@ This tool has a window with multiple choices for joint draw display, respectivel
 When we publish a rig, a validator calls this tool and changes all joint displays to none.
 > Doc5: [Joint Display](https://youtu.be/nVxJJvSNy0M)
 
-## ![LimbSpaceSwitch](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_limbSpaceSwitch.png) Limb Space Switch
+## ![LimbSpaceSwitch](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/limb_space_switch.png) Limb Space Switch
 The building system automatically calls this tool. It verifies if there are a Spine and a Head module in the rig to create the Limb spaceSwitch. It adds an attribute in the extreme controller (Wrist/Ankle) named follow.
 > Doc5: [Limb Space Switch](https://youtu.be/aPWJkR8KK54)
 
-## ![MatchMesh](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_matchMesh.png) Match Mesh
+## ![MatchMesh](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/match_mesh.png) Match Mesh
 This script will transfer all vertices' positions from the source mesh (first selection) to the destination mesh (second selection). They need to have the same topology. The two meshes must have different and unique names. It's handy to update the mesh of plugged blendShape targets without losing their connections.
 > Doc5: [Match Mesh](https://youtu.be/hSqHGN47I5k)
 
-## ![MotionCapture](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_motionCapture.png) Motion Capture
+## ![MotionCapture](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/motion_capture.png) Motion Capture
 This tool is designed to connect the dpAutoRigSystem biped rig setup to the HumanIK motion capture plugin.
 * UI:
     - Map limb ribbons: it allows the script to set the limb bend controllers to receive the mocap data, or not.
@@ -139,13 +143,23 @@ Here's an example of retargeting and importing an animation:
 ![dpAR_Doc5_wiki_17_Tool_MotionCapture_Example](https://github.com/user-attachments/assets/8cfdd8af-e979-4b9d-8157-1383a226c871)
 > Doc5: [Motion Capture](https://youtu.be/FHqhEeRGKK0)
 
-## ![OneSkeleton](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_oneSkeleton.png) One Skeleton
+## ![OneSkeleton](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/one_skeleton.png) One Skeleton
 This is a straightforward script to mount a new rig skeleton hierarchy with one root joint, transferring all skinCluster influences to the new joints. It's handy when we need to export our rig to the web or a game engine. It's not possible to undo this process, so make sure to save a new copy of your wip file!
 
-![dpAR_Doc5_wiki_18_Tool_OneSkeleton](https://github.com/user-attachments/assets/66f0ee7d-8bf8-4646-8f92-55077f3bc667)
+![dpAR_Doc6_wiki_18_Tool_OneSkeleton_UI](https://github.com/user-attachments/assets/d75d82ba-5e24-41da-ac6b-f0e0b609a63d)
+
+There are 2 ways to mount the joints:
+
+1. Trying to have a biped hierarchy:
+
+![dpAR_Doc5_wiki_18_Tool_OneSkeleton_Hierarchy](https://github.com/user-attachments/assets/98e74dc3-0a69-4c76-93ea-50c92cfb6577)
+
+2. Having all joints as floating children of the root joint:
+
+![dpAR_Doc5_wiki_18_Tool_OneSkeleton_Floating_Joints](https://github.com/user-attachments/assets/66f0ee7d-8bf8-4646-8f92-55077f3bc667)
 > Doc5: [One Skeleton](https://youtu.be/skL-mNuQJE4)
 
-## ![PrintSelection](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_printSelection.png) Print Selection
+## ![PrintSelection](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/print_selection.png) Print Selection
 This is a simple script that will just `print` a selected item list as an output in the Maya Script Editor. 
 * It returns 2 types of printing:
     - List: pythonic.
@@ -165,7 +179,7 @@ All_Grp;Ctrls_Grp;Data_Grp;Render_Grp;Proxy_Grp;FX_Grp;
 
 > Doc5: [Print Selection](https://youtu.be/Rw5OAbmI3rc)
 
-## ![Renamer](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_renamer.png) Renamer
+## ![Renamer](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/renamer.png) Renamer
 This tool has an interface to make the renaming task easier in Maya.
 * UI:
     - There are 2 ways to list nodes:
@@ -186,7 +200,7 @@ This tool has an interface to make the renaming task easier in Maya.
 ![dpAR_Doc5_wiki_19_Tool_Renamer](https://github.com/user-attachments/assets/07d8236e-3523-4fc3-a5e2-ad940a6faec4)
 > Doc5: [Renamer](https://youtu.be/E3Tca-TzKFs)
 
-## ![ReorderAttributes](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_reorderAttr.png) Reorder Attributes
+## ![ReorderAttributes](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/reorder_attr.png) Reorder Attributes
 It's a nice tool to easily reorder the selected attributes in the Channel Box. It works well for multiple selection. It's very intuitive.
 * UI:
     - Up: move the selected attribute to above of the next upper visible user-defined (extra) attribute.
@@ -195,7 +209,7 @@ It's a nice tool to easily reorder the selected attributes in the Channel Box. I
 ![dpAR_Doc5_wiki_20_Tool_ReorderAttr](https://github.com/user-attachments/assets/fdf62a3a-f709-46cd-9929-35e3796dc269)
 > Doc5: [Reorder Attributes](https://youtu.be/Uiqbx6EOoMA)
 
-## ![Rivet](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_rivet.png) Rivet
+## ![Rivet](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/rivet.png) Rivet
 This tool helps us attach nodes to a geometry surface. It creates a setup using a follicle, groups, and utility nodes.
 * UI:
     - Create tab:
@@ -220,7 +234,7 @@ This tool helps us attach nodes to a geometry surface. It creates a setup using 
 
 > Doc5: [Rivet](https://youtu.be/l_VAQPcZ1AY)
 
-## ![TargetMirror](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_targetMirror.png) Target Mirror
+## ![TargetMirror](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/target_mirror.png) Target Mirror
 It's a useful tool to create blendShape target mirrors.
 * UI:
     - Original Model: a button to load the neutral geometry mesh to be used as a base to be copied from.
@@ -239,7 +253,7 @@ It's a useful tool to create blendShape target mirrors.
 ![dpAR_Doc5_wiki_24_Tool_WrapOptions](https://github.com/user-attachments/assets/d4ce45a2-7371-4c46-bc2b-06433b933459)
 > Doc5: [Target Mirror](https://youtu.be/ZHSoW5S87j8)
 
-## ![UpdateGuides](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_updateGuides.png) Update Guides
+## ![UpdateGuides](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/update_guides.png) Update Guides
 This tool verifies if we have old guide versions in the scene and proposes updating them. It's always a good idea to use nodes from the latest script version, because we are always developing the code, and some new features depend on compatible guides to keep the system working well.
 * UI:
     - It opens a window showing the old guides found, their names, and versions.
@@ -253,18 +267,7 @@ This tool verifies if we have old guide versions in the scene and proposes updat
 
 > Doc5: [Update Guides](https://youtu.be/94VB7S0PYgA)
 
-## ![UpdateRigInfo](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_updateRigInfo.png) Update Rig Info
-This is a simple script to update some information about our current rig setup.
-* In fact, it will set 2 string attributes in the _All_Grp_ node:
-    - geometryList
-    - controlList
-
-> [!NOTE]
-> It's obsolete. Maybe it'll be removed from tools soon.
-
-> Doc5: [Update Rig Info](https://youtu.be/z7Fpq9jkLSc)
-
-## ![Zipper](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/Icons/dp_zipper.png) Zipper
+## ![Zipper](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/zipper.png) Zipper
 This tool makes the sticky lips or zipping setup easier. It uses wire deformers and blendShapes to attract the curve positions and do the job. It'll add a new mesh deformation transform, receiving the original mesh as a blendShape and applying the zipper setup to the final mesh.
 * UI:
     - There are 3 loading buttons:
