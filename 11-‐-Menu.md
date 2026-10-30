@@ -3,19 +3,35 @@
     - English
     - Français
     - Português
-* Controllers Preset
+* Validator Preset
+    - All checkouts
+    - All on
+    - First on
+* Curve preset
     - Classic
     - Cubic
     - Default
-* Validator Preset
-    - AllCheckOuts
-    - AllOn
-    - FirstOn
+* Curve degree
+    - Preset 0
+    - Linear 1
+    - Cubic 3
+* Options
+    - Colorize controller: it'll change the controller's shape colors after building the rig
+    - Add Option_Ctrl supplementary attributes: create Option_Ctrl extra attributes like ifFkBlend, display, volumeVariation, etc
+    - Display joints after creating the rig
+    - Display controllers' sub-shapes after rigging
+    - Display temporary groups in the Outliner: show or hide the internal script groups for configuration of guides
+    - Compose all modules, rigging them together
+    - Use Default Render Layer (masterLayer): a setup to avoid hidden controllers in old Maya versions
+* Set Prefix: for all created nodes
+* Reset: set all the settings to default
 
 # Create
+* Template:
+    - It'll make the current guides a new blueprint in your template guides folder.
 * Translator:
     - It's a tool to help us translate the dpAutoRigSystem to a new language.
-    - It starts asking the collaborator for some information to define the new language package to create, and the author:\
+    - It starts by asking the collaborator for some information to define the new language package to create, and the author:\
 ![dpAR_Doc5_wiki_41_Translator_Start](https://github.com/user-attachments/assets/59a30e07-e886-4387-bf57-294c9b66223e)
 
     - Then, it shows a window to start the translation from English:\
@@ -33,10 +49,11 @@
 > We would like to develop the script to be able to perform custom translations using some online API.
 * Pipeliner: 
     - [Pipeliner](https://github.com/nilouco/dpAutoRigSystem/wiki/08-%E2%80%90-Pipeliner)
-* Controllers Preset
+* Curve Preset
 * Validator Preset
 
 # Window
+* Dev mode: change the UI to development mode to debug the script
 * Reload UI
 * Quit
 
@@ -48,4 +65,14 @@
 * Idioms
 * Terms and Conditions
 * Update
-* Help
+* Wiki
+
+# Dev
+* Verbose (TO DO)
+* Check guides
+    - Imported guides
+    - Guide networks
+    - Guide versions
+* End progress window
+
+# Current version
