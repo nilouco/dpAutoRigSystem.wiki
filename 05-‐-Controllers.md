@@ -30,6 +30,55 @@ In this section, we can create new controllers, add shapes to the selected contr
 
 We also have options for the degree (linear or cubic), the size, and the curve directions.
 
+## Curves
+
+### Simple
+![ArrowFlat](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/arrow_flat.png) ArrowFlat\
+![BallonFlat](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/ballon_flat.png) BallonFlat\
+![Bean](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/bean.png) Bean\
+![Character](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/character.png) Character\
+![Circle](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/circle.png) Circle\
+![Clip](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/clip.png) Clip\
+![ClipFlat](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/clip_flat.png) ClipFlat\
+![ClipStraight](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/clip_straight.png) ClipStraight\
+![ClipStraightFlat](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/clip_straight_flat.png) ClipStraightFlat\
+![CompressedCircle](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/compressed_circle.png) CompressedCircle\
+![Crushed](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/crushed.png) Crushed\
+![Cube](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/cube.png) Cube\
+![CurvedCircleUp](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/curved_circle_up.png) CurvedCircleUp\
+![Drop](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/drop.png) Drop\
+![Ellipse](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/ellipse.png) Ellipse\
+![JawHandle](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/jaw_handle.png) JawHandle\
+![Lens](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/lens.png) Lens\
+![Locator](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/locator.png) Locator\
+![LocatorFlat](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/locator_flat.png) LocatorFlat\
+![PinSide](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/pin_side.png) PinSide\
+![Piramid](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/piramid.png) Piramid\
+![Plus](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/plus.png) Plus\
+![PlusOpen](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/plus_open.png) PlusOpen\
+![Quadrigram](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/quadrigram.png) Quadrigram\
+![RoundUp](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/round_up.png) RoundUp\
+![SpitFlat](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/spit_flat.png) SpitFlat\
+![Square](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/square.png) Square\
+![SquashTop](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/squash_top.png) SquashTop\
+![StarFlat](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/star_flat.png) StarFlat\
+![SteeringShape](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/steering_shape.png) SteeringShape\
+![Triangle](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/triangle.png) Triangle\
+![WheelShape](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/wheel_shape.png) WheelShape\
+![ZipperFlat](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/zipper_flat.png) ZipperFlat
+
+### Combined
+![Arrow](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/arrow.png) Arrow\
+![Ball](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/ball.png) Ball\
+![Diamond](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/diamond.png) Diamond\
+![DiamondFlat](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/diamond_flat.png) DiamondFlat\
+![Dodecagram](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/dodecagram.png) Dodecagram\
+![EyeFlat](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/eye_flat.png) EyeFlat\
+![Hexagram](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/hexagram.png) Hexagram\
+![Octagram](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/octagram.png) Octagram\
+![OvalDisc](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/oval_disc.png) OvalDisc\
+![Smile](https://github.com/nilouco/dpAutoRigSystem/blob/master/dpAutoRigSystem/icons/smile.png) Smile
+
 ## Edit Selected Controller
 
 The script takes the first selection as the source and the other selections as destinations, applying the command to all selected controllers. These are the buttons we can use to edit the selected controllers:
